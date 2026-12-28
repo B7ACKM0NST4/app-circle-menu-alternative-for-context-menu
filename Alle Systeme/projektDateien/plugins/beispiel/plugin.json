@@ -1,0 +1,19 @@
+{
+  "id": "mt-beispiel",
+  "name": "Beispiel-Plugin",
+  "version": "1.6.0",
+  "description": "Sicherheitstest: prüft, ob ein Plugin wirklich abgeschottet ist.",
+  "details": "Ein Testplugin für alle, die selbst Plugins schreiben.\nEs probiert aus, ob es aus seinem abgeschotteten Rahmen herauskommt, und zeigt das Ergebnis auf seiner Seite. Am Circle Menu ändert es nichts.\n\nProbleme, Bugs und Wünsche bitte im Discord melden.",
+  "permissions": ["settingsPage"],
+  "place": "plugins",
+  "icon": "code",
+  "names": {
+    "en": "Example Plugin"
+  },
+  "descriptions": {
+    "en": "Security test: checks whether a plugin is really sealed off."
+  },
+  "detailTexts": {
+    "en": "A test plugin for everyone who writes plugins themselves.\nIt tries to get out of its sealed frame and shows the result on its page. It changes nothing in the Circle Menu.\n\nPlease report problems, bugs and wishes on Discord."
+  }
+}

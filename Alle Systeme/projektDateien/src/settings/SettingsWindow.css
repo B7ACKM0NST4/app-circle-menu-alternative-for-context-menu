@@ -1,0 +1,1446 @@
+/*
+ * Aussehen des Einstellungsfensters nach der Entwurfsvorlage (Werte 1:1).
+ * Es ist unabhängig vom Theme des Circle Menus; das gilt nur noch in den Vorschauen.
+ */
+
+/* Die Farben des gewählten Themes merken, bevor das Fenster seine eigenen darüberlegt. */
+:root {
+  --theme-accent: var(--color-accent);
+  --theme-danger: var(--color-danger);
+  --theme-warning: var(--color-warning);
+  --theme-window: var(--color-window);
+  --theme-background: var(--color-background);
+  --theme-text: var(--color-text);
+  --theme-moved: var(--color-moved);
+}
+
+.settings-window {
+  --bg: #0b1d33;
+  --bg-deep: #071426;
+  --surface: #10263f;
+  --surface-2: #163352;
+  --surface-3: #1d4067;
+  --edge: #24476b;
+  --line: #1a3756;
+  --text: #e6f1fb;
+  --muted: #9bb3c9;
+  --accent: #4cc9f0;
+  --accent-ink: #052238;
+  --accent-hover: #7fdaf5;
+  --danger: #ff6b8a;
+  --warn: #ffcc66;
+  --hover: rgba(255, 255, 255, 0.05);
+  --hover-strong: rgba(255, 255, 255, 0.08);
+  --note-info-text: #cfe9f7;
+  --note-warn-text: #ffe2a8;
+  --track: #2a4a6c;
+  --hero-from: #18406a;
+  --hero-to: #0f2742;
+  --radius: 10px;
+
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-warning: var(--warn);
+  --color-window: var(--surface-2);
+  --color-background: var(--bg);
+  --color-text: var(--text);
+
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+  font:
+    14px/1.45 'Segoe UI Variable Text',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+
+/* Heller Modus: Werte 1:1 aus der Vorlage. */
+:root[data-ui-theme='light'] .settings-window {
+  color-scheme: light;
+  --bg: #f3f7fc;
+  --bg-deep: #e8f0f9;
+  --surface: #ffffff;
+  --surface-2: #eef4fb;
+  --surface-3: #dce8f5;
+  --edge: #c9d8ea;
+  --line: #dde7f2;
+  --text: #0d2238;
+  --muted: #4f6782;
+  --accent: #0a7fb8;
+  --accent-ink: #ffffff;
+  --accent-hover: #0b6c9c;
+  --danger: #c4314b;
+  --warn: #9a6200;
+  --hover: rgba(13, 34, 56, 0.05);
+  --hover-strong: rgba(13, 34, 56, 0.08);
+  --note-info-text: #0d4a6b;
+  --note-warn-text: #5c3c00;
+  --track: #c3d3e5;
+  --hero-from: #dcecfa;
+  --hero-to: #f5f9fd;
+}
+
+/* Während des Wechsels gleiten die Farben über. */
+:root.is-theme-fading .settings-window {
+  transition:
+    --bg 5s ease-in-out,
+    --bg-deep 5s ease-in-out,
+    --surface 5s ease-in-out,
+    --surface-2 5s ease-in-out,
+    --surface-3 5s ease-in-out,
+    --edge 5s ease-in-out,
+    --line 5s ease-in-out,
+    --text 5s ease-in-out,
+    --muted 5s ease-in-out,
+    --accent 5s ease-in-out,
+    --accent-ink 5s ease-in-out,
+    --accent-hover 5s ease-in-out,
+    --danger 5s ease-in-out,
+    --warn 5s ease-in-out,
+    --note-info-text 5s ease-in-out,
+    --note-warn-text 5s ease-in-out,
+    --track 5s ease-in-out,
+    --hero-from 5s ease-in-out,
+    --hero-to 5s ease-in-out;
+}
+
+.settings-window :is(.pie-colors, .order-pie, .mini-pie, .size-stage) {
+  --color-accent: var(--theme-accent);
+  --color-danger: var(--theme-danger);
+  --color-warning: var(--theme-warning);
+  --color-window: var(--theme-window);
+  --color-background: var(--theme-background);
+  --color-text: var(--theme-text);
+  --color-moved: var(--theme-moved);
+  color: var(--color-text);
+}
+
+.settings-window :is(.order-pie, .mini-pie, .size-stage) {
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+.settings-window * {
+  box-sizing: border-box;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: currentcolor;
+}
+
+/* ---------- Seitenleiste ---------- */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 10px 16px;
+  background: var(--bg-deep);
+}
+
+.sidebar__account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+}
+
+.sidebar__account svg {
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+
+.sidebar__account strong {
+  display: block;
+  font-size: 15px;
+}
+
+.sidebar__status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sidebar__search {
+  position: relative;
+}
+
+.sidebar__search input {
+  width: 100%;
+  padding-right: 34px;
+}
+
+.sidebar__search .icon {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.sidebar__nav ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-window .sidebar__nav button {
+  position: relative;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.settings-window .sidebar__nav button:hover {
+  background: var(--hover);
+}
+
+.settings-window .sidebar__nav button[aria-current='page'] {
+  background: var(--hover-strong);
+}
+
+.sidebar__nav button[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.sidebar__nav .icon {
+  color: var(--accent);
+}
+
+.sidebar__nav .sidebar__sub {
+  padding-left: 22px;
+}
+
+.settings-window .sidebar__sub button {
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.settings-window .sidebar__sub button[aria-current='page'] {
+  color: var(--text);
+}
+
+/* ---------- Plugins-Liste ---------- */
+
+.plugin-row {
+  flex-wrap: wrap;
+}
+
+.plugin-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+
+.plugin-mark {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: var(--accent);
+}
+
+/* Der Rand in der Untergrundfarbe trennt das Puzzle vom Zeichen darunter. */
+.icon.plugin-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  fill: var(--accent);
+  stroke: var(--bg-deep);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+.crumbs .plugin-mark > .icon:first-child {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
+.crumbs .icon.plugin-badge {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+.crumbs__badge {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Plugin-Seiten liegen ohne eigenen Kasten im Fenster. */
+.plugin-frame {
+  border: 0;
+  background: transparent;
+}
+
+.plugin-row__details {
+  flex-basis: 100%;
+}
+
+/* ---------- Inhalt ---------- */
+
+.content {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 22px 32px 40px;
+}
+
+.content > * {
+  max-width: 900px;
+}
+
+.content > .settings__prompt {
+  margin-bottom: 16px;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.settings-window .crumbs button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+}
+
+.crumbs .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--muted);
+}
+
+/* ---------- Aufklappbare Karten ---------- */
+
+.expander {
+  interpolate-size: allow-keywords;
+  margin-bottom: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.expander > summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  list-style: none;
+  cursor: pointer;
+  transition:
+    border-radius 0.3s ease,
+    background 0.15s;
+}
+
+.expander > summary::-webkit-details-marker {
+  display: none;
+}
+
+.expander > summary:hover {
+  background: var(--surface-2);
+}
+
+.expander[open] > summary {
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.expander > summary .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.expander > summary .expander__chevron {
+  color: var(--muted);
+  transition: transform 0.3s ease;
+}
+
+.expander[open] > summary .expander__chevron {
+  transform: rotate(180deg);
+}
+
+.expander__value {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.expander__body {
+  padding: 4px 0 8px;
+}
+
+.expander::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 0.3s ease,
+    opacity 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+
+.expander[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Bewusst nicht nach „Animationen anzeigen“ von Windows: In der App sind sie von Haus aus an. */
+:root[data-ui-motion='off'] .expander::details-content,
+:root[data-ui-motion='off'] .expander > summary .expander__chevron {
+  transition: none;
+}
+
+/* Freier Inhalt innerhalb einer Karte, der keine eigene Zeile ist. */
+.expander__block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 16px;
+}
+
+/* ---------- Zeilen ---------- */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 10px 16px;
+}
+
+.expander__body > .row + .row,
+.row-list > li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* Schmales Fenster: Die Auswahl rutscht unter die Beschriftung, statt sie zusammenzudrücken. */
+.row:has(> .segmented) {
+  flex-wrap: wrap;
+}
+
+.row:has(> .segmented) > .row-text {
+  flex: 1 1 220px;
+}
+
+.row-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.row-label {
+  font-weight: 500;
+}
+
+.row-hint {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.note {
+  margin: 6px 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.note--info {
+  background: rgba(76, 201, 240, 0.1);
+  color: var(--note-info-text);
+}
+
+.note--warn {
+  border-left: 3px solid var(--warn);
+  background: rgba(255, 204, 102, 0.1);
+  color: var(--note-warn-text);
+}
+
+/* Warnung vor Spielen: rot. */
+.note--danger {
+  border-left: 3px solid var(--danger);
+  background: rgba(255, 107, 138, 0.12);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ---------- Bedienelemente ---------- */
+
+.switch__text {
+  color: var(--muted);
+}
+
+.settings-window .switch {
+  position: relative;
+  flex: none;
+  appearance: none;
+  width: 40px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.settings-window .switch::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+
+.settings-window .switch:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.settings-window .switch:checked::before {
+  transform: translateX(20px);
+  background: var(--accent-ink);
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(320px, 50%);
+}
+
+.slider output {
+  width: 60px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.settings-window .slider input {
+  flex: 1;
+  appearance: none;
+  min-width: 0;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent) var(--fill, 50%), var(--track) var(--fill, 50%));
+}
+
+.settings-window .slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--surface-3);
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.settings-window
+  :is(select, input[type='text'], input[type='search'], input[type='number'], input:not([type])) {
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  border-bottom-color: var(--muted);
+  border-radius: 6px;
+  background: var(--bg-deep);
+  color: var(--text);
+  font: inherit;
+}
+
+.settings-window :is(select, input):focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.settings-window select {
+  max-width: 340px;
+}
+
+.settings-window input:is([type='radio'], [type='checkbox']) {
+  accent-color: var(--accent);
+}
+
+.segmented {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--bg-deep);
+}
+
+.settings-window .segmented button {
+  padding: 5px 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.settings-window .segmented button[aria-checked='true'] {
+  background: var(--surface-3);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/*
+ * Knöpfe wie in der Vorlage. Die Stücke des Kreises haben ihr eigenes Aussehen. `:where` hält die
+ * Regel schwach, damit Sonderformen sie überstimmen.
+ */
+:where(.settings-window button:not(.tabs__tab, .pie-menu__slice, .pie-menu__core)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(.settings-window button:not(.tabs__tab, .pie-menu__slice, .pie-menu__core)):hover:not(
+    :disabled
+  ) {
+  background: var(--surface-3);
+}
+
+:where(.settings-window button):disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.settings-window .btn-solid {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.settings-window .btn-solid:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.settings-window .btn-danger {
+  border-color: rgba(255, 107, 138, 0.5);
+  background: transparent;
+  color: var(--danger);
+}
+
+.settings-window .btn-warning {
+  border-color: rgba(255, 204, 102, 0.5);
+  background: transparent;
+  color: var(--warn);
+}
+
+.settings-window .btn-small {
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+.settings-window .btn-quiet {
+  border-color: transparent;
+  background: transparent;
+}
+
+.settings-window fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+
+.settings-window .settings__reset {
+  padding: 7px 14px;
+  font-size: inherit;
+}
+
+/* ---------- Auswahlkarten ---------- */
+
+.settings-window .choice-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 8px;
+  padding: 8px 16px 12px;
+  border: 0;
+}
+
+.choice-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  cursor: pointer;
+}
+
+.choice-card:hover {
+  background: var(--hover);
+}
+
+.choice-card input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice-card:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(76, 201, 240, 0.1);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.choice-card:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+
+.choice-card:has(input:disabled) {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.choice-card .option-preview {
+  flex: none;
+  width: 84px;
+  height: 44px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.choice-card .row-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.choice-card .row-hint {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* ---------- Vorschau ---------- */
+
+/* Bild und Text nebeneinander; wird der Text zu schmal, rutscht er unter das Bild. */
+.preview-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 14px;
+  padding: 18px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+}
+
+.settings-window .preview-card__stage {
+  display: grid;
+  flex: 0 1 340px;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--theme-background);
+  box-shadow: inset 0 0 0 1px var(--hover-strong);
+}
+
+.preview-card__stage > div {
+  position: relative;
+  pointer-events: none;
+}
+
+.preview-card__stage + div {
+  flex: 1 1 240px;
+}
+
+.preview-card h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.preview-card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+/* ---------- Theme-Karten ---------- */
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  padding: 8px 16px 14px;
+}
+
+.settings-window .theme-card {
+  display: grid;
+  justify-content: stretch;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--bg-deep);
+  font-size: 12.5px;
+}
+
+.settings-window .theme-card[aria-checked='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.theme-card__preview {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border-radius: 6px;
+  background: var(--t-bg);
+}
+
+.theme-card__pie {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: conic-gradient(var(--t-accent) 0 45deg, var(--t-slice) 45deg 360deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.theme-card__pie::after {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  border: 2px solid var(--t-accent);
+  border-radius: 50%;
+  background: var(--t-bg);
+}
+
+/* ---------- Suche ---------- */
+
+.search-results {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-window .search-results button {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 14px;
+  padding: 12px 16px;
+  border-color: var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+}
+
+.settings-window .search-results button:hover {
+  background: var(--surface-2);
+}
+
+.search-results .icon {
+  color: var(--accent);
+}
+
+.search-results small {
+  display: block;
+  color: var(--muted);
+}
+
+.search-results__empty {
+  color: var(--muted);
+}
+
+/* ---------- Reihenfolge ---------- */
+
+.settings-window .settings__order {
+  gap: 4px;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.settings-window .settings__order li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 4px 3px 8px;
+}
+
+.settings-window .settings__order li > span:first-child {
+  min-width: 0;
+}
+
+.settings-window .settings__order-buttons button {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+/* Knapp unter der kleinsten Fensterbreite (860 px), sonst klappte das kleinste Fenster um. */
+@media (max-width: 859px) {
+  .settings-window {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/* ---------- Fenster-Theme unter dem Logo ---------- */
+
+.ui-theme {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin: -4px 8px 4px;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.settings-window .ui-theme button {
+  gap: 6px;
+  padding: 5px 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.settings-window .ui-theme button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.settings-window .ui-theme button[aria-checked='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.ui-theme .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- Sonnen- und Mondaufgang ---------- */
+
+.theme-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  animation: sky-life 5s ease-in-out forwards;
+}
+
+.theme-sky.is-day {
+  background: linear-gradient(180deg, #7cc4ff 0%, #bfe3ff 55%, #ffe1a8 100%);
+}
+
+.theme-sky.is-night {
+  background: linear-gradient(180deg, #020816 0%, #0a1d3c 60%, #173a66 100%);
+}
+
+.icon.theme-sky__orb,
+.theme-sky__orb {
+  position: absolute;
+  bottom: -150px;
+  left: 50%;
+  width: 130px;
+  height: 130px;
+  animation: sky-orb-rise 5s cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+
+.is-day .theme-sky__orb {
+  fill: #ffc533;
+  filter: drop-shadow(0 0 30px rgba(255, 197, 51, 0.9));
+}
+
+.is-night .theme-sky__orb {
+  fill: #eef3ff;
+  filter: drop-shadow(0 0 24px rgba(200, 220, 255, 0.7));
+}
+
+.theme-sky__star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  animation: sky-twinkle 1.6s ease-in-out infinite alternate;
+}
+
+.theme-sky__text {
+  position: absolute;
+  right: 0;
+  bottom: 18%;
+  left: 0;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  animation: sky-text 5s ease forwards;
+}
+
+.is-day .theme-sky__text {
+  color: #0d2238;
+}
+
+.is-night .theme-sky__text {
+  color: #e6f1fb;
+}
+
+@keyframes sky-life {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  72% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes sky-orb-rise {
+  0% {
+    transform: translate(-50%, 0);
+  }
+  70% {
+    transform: translate(-50%, -420px);
+  }
+  100% {
+    transform: translate(-50%, -440px);
+  }
+}
+
+@keyframes sky-twinkle {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sky-text {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  45%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Sprachkarten ---------- */
+
+.choice-card__visual {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 84px;
+  height: 44px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.choice-card__visual .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
+.lang-badge {
+  min-width: 38px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ---------- Haken in der Reihenfolge ---------- */
+
+.settings-window .settings__order {
+  list-style: none;
+}
+
+.settings-window .settings__order li > span:first-child,
+.settings-window .settings__order .order-label {
+  min-width: 0;
+}
+
+.order-check {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.settings-window .order-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.settings-window .order-check input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.order-number {
+  width: 26px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-window .settings__order .order-label {
+  flex: 1;
+}
+
+.settings__order li.is-hidden .order-label {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+/* ---------- Autor, Programmangaben und Signatur ---------- */
+
+.author-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 16px 12px;
+}
+
+.author-brand img {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+.author-brand__name {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.author-brand .row-hint {
+  margin: 0;
+}
+
+.author-ask {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 16px 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.author-ask .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+
+.author-ask p {
+  flex: 1;
+  margin: 0;
+}
+
+.author-list {
+  margin: 4px 0 0;
+}
+
+.author-list > div {
+  display: grid;
+  grid-template-columns: 24px 190px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.author-list > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.author-list dt {
+  color: var(--muted);
+}
+
+.author-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.author-list .icon {
+  color: var(--accent);
+}
+
+.settings-window :is(.author-list, .about) a {
+  color: var(--accent);
+}
+
+.about {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+}
+
+.about > svg {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.about p {
+  margin: 0 0 2px;
+}
+
+.about__name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.settings-window .sidebar__brand {
+  display: flex;
+  flex: none;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.settings-window .sidebar__brand:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.sidebar__brand strong {
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Vorschau der Desktop-Verknüpfung ---------- */
+
+.shortcut-desk {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  width: 150px;
+  height: 96px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #3a6ea5, #1b3558);
+}
+
+.shortcut-desk__icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.shortcut-desk__icon > svg:first-child {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+.shortcut-desk__arrow {
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  width: 16px;
+  height: 16px;
+}
+
+.shortcut-desk__name {
+  padding: 0 4px;
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Haken, Nummer und Pfeile bleiben schmal; der Name bekommt den Rest und wird nie überdeckt. */
+.settings-window .settings__order li {
+  display: grid;
+  grid-template-columns: 18px 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.settings-window .settings__order .order-label {
+  overflow-wrap: anywhere;
+}
+
+.settings-window .settings__order-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+/* Reicht der Platz neben dem Kreis nicht für ganze Wörter, rückt die Liste darunter. */
+.settings-window .settings__order-layout {
+  flex-wrap: wrap;
+}
+
+.settings-window .settings__order-layout > .settings__order {
+  flex: 1 1 260px;
+}
+
+/* Karte, die erst mit einer anderen Einstellung etwas bewirkt. */
+.settings-window .expander[data-disabled] > summary,
+.expander[data-disabled] > summary {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* Regler mit Rastpunkten: Name und Wert oben, darunter die Spur und unter jedem Punkt seine Zahl. */
+.settings-window .step-slider {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 8px;
+}
+
+.settings-window .step-slider output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-window .step-slider__track {
+  width: 100%;
+}
+
+.settings-window .step-slider__stops {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Die Mitte des Griffs läuft von 9 px bis 9 px vor dem Ende; dort stehen Strich und Zahl. */
+.step-slider__stops > span {
+  position: absolute;
+  top: 0;
+  left: calc(9px + (100% - 18px) * var(--at));
+  padding-top: 7px;
+  transform: translateX(-50%);
+}
+
+.step-slider__stops > span::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 5px;
+  background: var(--muted);
+  transform: translateX(-50%);
+}
+
+.settings-window .step-slider + .settings__note {
+  padding-inline: 16px;
+}

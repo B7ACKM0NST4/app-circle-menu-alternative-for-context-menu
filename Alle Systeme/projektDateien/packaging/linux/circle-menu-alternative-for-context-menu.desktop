@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Circle Menu
+Comment=An alternative to the context menu for the desktop and the file manager
+Comment[de]=Alternative zum Kontextmenü für Desktop und Dateimanager
+Exec=circle-menu-alternative-for-context-menu --settings
+Icon=circle-menu-alternative-for-context-menu
+Terminal=false
+Categories=Utility;

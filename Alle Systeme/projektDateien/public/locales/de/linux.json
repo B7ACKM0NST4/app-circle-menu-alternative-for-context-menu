@@ -1,0 +1,93 @@
+{
+  "about": {
+    "intro": "Circle Menu statt Kontextmenü für Linux. Tauri 2, React, Rust."
+  },
+  "settings": {
+    "trigger": {
+      "rightHold": "Rechte Maustaste halten (kurzer Klick bleibt das normale Menü)",
+      "rightClick": "Rechtsklick ersetzen (das normale Menü öffnet sich mit Strg + Rechtsklick)"
+    },
+    "native": {
+      "legend": "Normales Kontextmenü zusätzlich öffnen",
+      "hint": "Mit diesem zweiten Auslöser öffnest du das normale Kontextmenü, auch wenn das Circle Menu den Rechtsklick ersetzt. Der Auslöser des Circle Menus ist hier gesperrt."
+    },
+    "autostart": "Beim Anmelden starten",
+    "profiles": {
+      "adminWarning": "Achtung: In Systemordnern wie „/usr“ oder „/etc“ kann das $t(appName) ohne Adminrechte nicht speichern."
+    },
+    "where": {
+      "always": "Auf dem Desktop und im Dateimanager arbeitet das Circle Menu immer. In allen anderen Programmen, auch in Spielen, bleibt die Maus ganz normal, außer du wählst das Programm hier aus."
+    },
+    "programs": {
+      "systemTab": "Systemprogramme",
+      "system": {
+        "notepad": "Texteditor",
+        "terminal": "Terminal"
+      },
+      "example": {
+        "systemTitle": "Texteditor",
+        "otherTitle": "firefox",
+        "systemAlt": "Beispiel: Ein Systemprogramm, der Texteditor, mit dem Circle Menu über dem Text",
+        "otherAlt": "Beispiel: Ein anderes Programm, firefox, mit dem Circle Menu über dem Inhalt",
+        "system": "Systemprogramme sind Programme, die mit Linux kommen, etwa Texteditor, Terminal oder Rechner. Setzt du ein Häkchen, geht das Circle Menu in diesem Programm auf, zum Beispiel zum Kopieren und Einfügen von Text.",
+        "other": "Weitere Programme sind alles, was du selbst installiert hast, etwa Firefox. Du wählst sie über ihren Programmnamen (z. B. firefox) aus. Nur dort, wo du ein Häkchen setzt, öffnet sich das Circle Menu."
+      },
+      "hint": "Die Liste zeigt installierte und gerade geöffnete Programme. Fehlt eines, tippst du den Programmnamen ein, z. B. firefox."
+    },
+    "order": {
+      "showMore": "Feld „Mehr …“ (normales Kontextmenü) im Circle Menu zeigen",
+      "showMoreWarning": "Achtung: Ohne dieses Feld und ohne zweiten Auslöser (Reiter „Allgemein“) erreichst du das normale Kontextmenü nur noch mit Strg + Rechtsklick.",
+      "showMoreOff": "Das normale Kontextmenü öffnest du jetzt mit Strg + Rechtsklick oder mit dem zweiten Auslöser aus dem Reiter „Allgemein“.",
+      "views": {
+        "file": {
+          "text": "Die Maus liegt auf einer Datei oder einem Ordner (Desktop, Dateimanager): {{count}} Felder."
+        },
+        "free": {
+          "text": "Die Maus liegt auf freier Fläche (Desktop, Dateimanager): {{count}} Felder."
+        },
+        "program": {
+          "text": "Die Maus liegt in einem Programm aus deiner Liste, etwa Texteditor oder Rechner: {{count}} Felder."
+        }
+      }
+    },
+    "theme": {
+      "system": "System-Design folgen",
+      "systemHint": "Hell oder dunkel und die Akzentfarbe kommen vom System."
+    },
+    "animation": {
+      "hint": "Sind in den Systemeinstellungen Animationen ausgeschaltet, bleiben die Animationen des Circle Menus standardmäßig auch aus. Das Beispielbild rechts bewegt sich trotzdem, damit du die Wahl sehen kannst.",
+      "always": "Animationen auch zeigen, wenn das System sie ausgeschaltet hat",
+      "calmWarning": "Achtung: In den Systemeinstellungen sind Animationen ausgeschaltet. Deshalb bleibt dein Circle Menu still, auch wenn das Beispielbild sich bewegt. Setze den Haken unten, damit die gewählte Animation auch im echten Kreis läuft."
+    },
+    "generalTabs": {
+      "windows": "Normales Menü"
+    },
+    "cards": {
+      "windows": {
+        "title": "Normales Kontextmenü"
+      },
+      "system": {
+        "hint": "Programme, die mit Linux kommen. Mit Schalter „Ein“ geht das Circle Menu dort auf."
+      }
+    },
+    "choice": {
+      "rightHold": {
+        "note": "Kurzer Klick bleibt das normale Menü."
+      },
+      "rightClick": {
+        "note": "Normales Menü mit Strg + Rechtsklick."
+      },
+      "none": {
+        "note": "Normales Menü nur über „Mehr …“ oder Strg + Rechtsklick."
+      }
+    },
+    "uiTheme": {
+      "autoHint": "Wie das System"
+    },
+    "language": {
+      "auto": {
+        "note": "Wie im System eingestellt."
+      }
+    }
+  }
+}

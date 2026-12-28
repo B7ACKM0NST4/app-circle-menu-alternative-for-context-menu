@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+<rect width="420" height="240" rx="12" fill="#14202e"/>
+<rect x="24" y="30" width="220" height="52" rx="8" fill="#3a86ff"/><text x="40" y="61" fill="#fff" text-anchor="start" font-size="15">Work</text><text x="230" y="61" fill="#fff" text-anchor="end">Ctrl+Alt+1</text>
+<rect x="24" y="94" width="220" height="52" rx="8" fill="#2b3f55"/><text x="40" y="125" fill="#fff" text-anchor="start" font-size="15">Gaming</text><text x="230" y="125" fill="#fff" text-anchor="end">Ctrl+Alt+2</text>
+<rect x="24" y="158" width="220" height="52" rx="8" fill="#2b3f55"/><text x="40" y="189" fill="#fff" text-anchor="start" font-size="15">Home</text><text x="230" y="189" fill="#fff" text-anchor="end">Ctrl+Alt+3</text>
+<rect x="272" y="56" width="124" height="128" rx="8" fill="#2b3f55"/>
+<rect x="280" y="66" width="108" height="32" rx="6" fill="#3a86ff"/>
+<text x="334" y="87" fill="#fff">Work</text><text x="334" y="125" fill="#fff">Gaming</text><text x="334" y="163" fill="#fff">Home</text>
+<text x="334" y="212" fill="#fff">Menu next to the clock</text>
+</svg>

@@ -1,0 +1,88 @@
+/* Klonen-Icon: bunt, mit der Animation „Doppelgänger“ (Vorschlag Variante 4). Feste Farben passend
+   zur Schredder-Animation, nicht zum Theme. Die Animation läuft nur auf dem überfahrenen oder
+   per Tastatur fokussierten Stück und ist reine CSS, ohne Timer. */
+
+.clone-icon {
+  --clone-metal: #9aa5b8;
+  --clone-glass: #88c0d0;
+  --clone-figure: #a3be8c;
+  --clone-bubble: #eceff4;
+  --clone-ghost: #88c0d0;
+  /* Die Kopie gleitet seitlich aus dem Tank heraus und darf dabei die Icon-Fläche verlassen. */
+  overflow: visible;
+}
+
+.clone-icon * {
+  transform-box: fill-box;
+}
+
+.clone-icon__cap {
+  fill: var(--clone-metal);
+}
+
+.clone-icon__wall {
+  fill: var(--clone-glass);
+}
+
+.clone-icon__figure {
+  fill: var(--clone-figure);
+}
+
+.clone-icon__bubble {
+  fill: var(--clone-bubble);
+}
+
+.clone-icon__ghost {
+  fill: var(--clone-ghost);
+  opacity: 0;
+}
+
+/* Gesperrtes Stück: blass und ruhig. */
+.pie-menu__slice:disabled .clone-icon {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+@media not (prefers-reduced-motion: reduce) {
+  .pie-menu__slice:is(:hover, :focus-visible):not(:disabled) .clone-icon__ghost {
+    animation: clone-icon-split 1.8s cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+  }
+
+  .pie-menu__slice:is(:hover, :focus-visible):not(:disabled) .clone-icon__figure {
+    animation: clone-icon-shake 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes clone-icon-split {
+  0%,
+  10% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  70% {
+    translate: 10px 0;
+    opacity: 0.7;
+  }
+  100% {
+    translate: 12px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes clone-icon-shake {
+  0%,
+  20%,
+  100% {
+    translate: 0 0;
+  }
+  5%,
+  15% {
+    translate: -0.5px 0;
+  }
+  10% {
+    translate: 0.5px 0;
+  }
+}

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Circle Menu
+Exec=/usr/bin/circle-menu-alternative-for-context-menu
+Icon=circle-menu-alternative-for-context-menu
+Terminal=false

@@ -1,0 +1,624 @@
+/* Tortenmenü (Wunsch 2026-12-14), nach Variante M „Torten-Menü“ mit Außenring. Jedes Stück
+   ist ein ganzer Kreis, per clip-path zugeschnitten: so teilen alle die Mitte, und der Zuschnitt
+   begrenzt auch die Klickfläche. Lage per CSS-`translate`, Animation per `scale` und `rotate`,
+   damit sich beide nicht gegenseitig überschreiben. */
+
+.pie-menu {
+  position: fixed;
+  /* Tooltips und Aufklappmenüs liegen immer oben. */
+  z-index: 100;
+  width: 0;
+  height: 0;
+  /* Die ganze Torte wächst von ihrer Mitte aus (Einstellung „Größe“). */
+  transform: scale(var(--pie-scale, 1));
+  transform-origin: 0 0;
+  /* Am Bildschirmrand rückt der Kreis nach, wenn sich ein Außenring öffnet. */
+  transition:
+    left 0.15s ease-out,
+    top 0.15s ease-out;
+  /* Fläche der Stücke mit einstellbarer Deckkraft; Symbole und Text bleiben undurchsichtig. */
+  --pie-surface: color-mix(in srgb, var(--color-window) var(--pie-opacity, 100%), transparent);
+  /* Farben des Außenrings: Grün für „Erzeugen“, sonst wie die Kategorien im Vorschlag. */
+  --tone-create: #57cc99;
+  --tone-system: var(--color-accent);
+  --tone-attack: var(--color-danger);
+  --tone-defence: #57cc99;
+  --tone-recon: var(--color-warning);
+}
+
+.pie-menu__pie {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+}
+
+/* Nur der Kreis fängt die Maus. Sonst lägen die Ecken der inneren Torte über dem Außenring und
+   dessen schräge Button reagierten am inneren Rand nicht. */
+.pie-menu__pie,
+.pie-menu__ring {
+  border-radius: 50%;
+}
+
+.pie-menu__pie--main {
+  --size: 260px;
+  --radius: 86px;
+  --core: 68px;
+}
+
+/* Der Außenring; innen ausgespart per Zuschnitt (pie-geometry.ts). */
+.pie-menu__pie--ring {
+  --size: calc(420px + 2 * var(--gap, 0px));
+  /* Etwas außerhalb der rechnerischen Ringmitte (174px): Dort wirken die Symbole nach innen gerückt. */
+  --radius: calc(182px + var(--gap, 0px));
+  --ring: var(--color-accent);
+}
+
+/* Dritter Ring (zurzeit nur zum Ausprobieren): Inhalt in der Mitte zwischen 218 und 290 px. */
+.pie-menu__pie--ring.pie-menu__pie--outer {
+  --size: calc(580px + 2 * var(--gap, 0px));
+  --radius: calc(254px + var(--gap, 0px));
+}
+
+/* Seitlich ist der Ring nur 72 px breit; längere Namen brechen dort um. */
+.pie-menu__pie--outer .pie-menu__label {
+  max-width: calc(68px * var(--label-scale, 1));
+}
+
+/* „Neu“: Symbol und Name sitzen zusammen genau in der Ringmitte, mit größerem Symbol; lange Namen
+   brechen um, damit sie im Ring bleiben. */
+.pie-menu__pie--ring.pie-menu__pie--actions {
+  --radius: calc(174px + var(--gap, 0px));
+}
+
+.pie-menu__pie--actions .pie-menu__icon {
+  width: calc(26px * var(--label-scale, 1) * var(--icon-scale, 1));
+  height: calc(26px * var(--label-scale, 1) * var(--icon-scale, 1));
+}
+
+.pie-menu__pie--actions .pie-menu__label {
+  max-width: calc(68px * var(--label-scale, 1));
+}
+
+/* Ohne Text sitzt das Symbol eines Programms genau in der Ringmitte; die Lage weiter außen gilt nur
+   für Symbol und Text zusammen. */
+.pie-menu__pie--ring:not(.pie-menu__pie--outer) .pie-menu__content:not(:has(.pie-menu__label)),
+.pie-menu[data-display='icons'] .pie-menu__pie--ring:not(.pie-menu__pie--outer) .pie-menu__content {
+  --radius: calc(174px + var(--gap, 0px));
+}
+
+.pie-menu__pie--main .pie-menu__content:not(:has(.pie-menu__label)),
+.pie-menu[data-display='icons']
+  .pie-menu__pie--main
+  .pie-menu__content:not(.pie-menu__content--no-icon) {
+  --radius: 99px;
+}
+
+/* Läuft der Text als Bogen im Feld, rückt das Symbol ein Stück von ihm weg. */
+.pie-menu__pie--main.pie-menu__pie--text-buttonOuter
+  .pie-menu__content:not(:has(.pie-menu__label)) {
+  --radius: 94px;
+}
+
+.pie-menu__pie--main.pie-menu__pie--text-buttonInner
+  .pie-menu__content:not(:has(.pie-menu__label)) {
+  --radius: 104px;
+}
+
+.pie-menu__pie--create {
+  --ring: var(--tone-create);
+}
+
+.pie-menu__pie--system {
+  --ring: var(--tone-system);
+}
+
+.pie-menu__pie--attack {
+  --ring: var(--tone-attack);
+}
+
+.pie-menu__pie--defence {
+  --ring: var(--tone-defence);
+}
+
+.pie-menu__pie--recon {
+  --ring: var(--tone-recon);
+}
+
+.pie-menu__ring {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  filter: drop-shadow(0 10px 24px rgb(0 0 0 / 45%));
+}
+
+.pie-menu__slice {
+  /* Der Fokus liegt auch ohne Tastatur auf einem Button; dann darf er nicht sichtbar sein. */
+  outline: none;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pie-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  clip-path: var(--clip);
+  transition:
+    clip-path 0.2s,
+    background-color 0.2s,
+    scale 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
+  animation: pie-menu-sweep calc(0.4s * var(--anim-factor, 1)) cubic-bezier(0.2, 1.3, 0.4, 1)
+    backwards;
+  animation-delay: calc(var(--i) * 35ms * var(--anim-factor, 1));
+}
+
+/* Der Bogentext steht außerhalb des Buttons und tritt genauso auf wie dieser. */
+.pie-menu__divider,
+.pie-menu__arc {
+  animation: pie-menu-sweep calc(0.4s * var(--anim-factor, 1)) cubic-bezier(0.2, 1.3, 0.4, 1)
+    backwards;
+  animation-delay: calc(var(--i) * 35ms * var(--anim-factor, 1));
+}
+
+/* Die innere Torte ist geschlossen; erst das gewählte Stück rückt mit Lücken ab. */
+.pie-menu__slice:hover:not(:disabled),
+:where(.pie-menu[data-keyboard]) .pie-menu__slice:focus-visible,
+.pie-menu__slice[aria-expanded='true'],
+/* Einstellung „Trennstriche“: Die Lücken sind immer da, nicht erst beim Überfahren. */
+.pie-menu[data-dividers='on'] .pie-menu__pie--main .pie-menu__slice {
+  clip-path: var(--clip-apart);
+}
+
+/* Farbige Trennstriche liegen hinter den Stücken und scheinen nur durch die Lücken. */
+.pie-menu__divider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pie-menu__slice:hover:not(:disabled),
+:where(.pie-menu[data-keyboard]) .pie-menu__slice:focus-visible {
+  outline: none;
+  /* Überfahren, Fokus und offen: Die Schrift bleibt in allen Themes weiß. */
+  color: #fff;
+  background: color-mix(in srgb, var(--color-accent) 30%, var(--pie-surface));
+  scale: 1.04;
+}
+
+/* Das Stück, dessen Außenring offen ist, leuchtet in dessen Farbe. */
+.pie-menu__slice[aria-expanded='true'] {
+  background: var(--color-accent);
+  color: #fff;
+  scale: 1.06;
+}
+
+/* Eigene Farbe einer Favoriten-Kategorie: getönte Fläche, beim Öffnen oder Überfahren voll gefärbt. */
+.pie-menu__slice[data-colored='on'] {
+  background: color-mix(in srgb, var(--slice-color) 35%, var(--pie-surface));
+}
+
+.pie-menu__slice[data-colored='on']:hover:not(:disabled),
+:where(.pie-menu[data-keyboard]) .pie-menu__slice[data-colored='on']:focus-visible,
+.pie-menu__slice[data-colored='on'][aria-expanded='true'] {
+  background: var(--slice-color);
+}
+
+.pie-menu__slice--create[aria-expanded='true'] {
+  background: var(--tone-create);
+}
+
+.pie-menu__slice--attack[aria-expanded='true'] {
+  background: var(--tone-attack);
+}
+
+.pie-menu__slice--defence[aria-expanded='true'] {
+  background: var(--tone-defence);
+}
+
+.pie-menu__slice--recon[aria-expanded='true'] {
+  background: var(--tone-recon);
+}
+
+.pie-menu__slice:disabled {
+  color: color-mix(in srgb, var(--color-text) 35%, transparent);
+  cursor: default;
+}
+
+.pie-menu__pie--ring .pie-menu__slice {
+  background: color-mix(in srgb, var(--ring) 30%, var(--pie-surface));
+  animation: pie-menu-ring-in calc(0.45s * var(--anim-factor, 1)) cubic-bezier(0.2, 1.3, 0.4, 1)
+    backwards;
+  animation-delay: calc(var(--i) * 45ms * var(--anim-factor, 1));
+}
+
+/* Der Bogentext steht außerhalb des Buttons und tritt genauso auf wie dieser. */
+.pie-menu__pie--ring .pie-menu__arc {
+  animation: pie-menu-ring-in calc(0.45s * var(--anim-factor, 1)) cubic-bezier(0.2, 1.3, 0.4, 1)
+    backwards;
+  animation-delay: calc(var(--i) * 45ms * var(--anim-factor, 1));
+}
+
+.pie-menu__pie--ring .pie-menu__slice:hover,
+:where(.pie-menu[data-keyboard]) .pie-menu__pie--ring .pie-menu__slice:focus-visible {
+  background: var(--ring);
+  color: #fff;
+  scale: 1.03;
+}
+
+.pie-menu__pie--ring .pie-menu__slice[data-colored='on'] {
+  background: color-mix(in srgb, var(--slice-color) 35%, var(--pie-surface));
+}
+
+.pie-menu__pie--ring .pie-menu__slice[data-colored='on']:hover,
+:where(.pie-menu[data-keyboard])
+  .pie-menu__pie--ring
+  .pie-menu__slice[data-colored='on']:focus-visible {
+  background: var(--slice-color);
+}
+
+/* Inhalt sitzt in der Mitte seines Stücks. */
+.pie-menu__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  /* Symbol und Text haben eine eigene Deckkraft, unabhängig von der Fläche des Buttons. */
+  opacity: var(--pie-content-opacity, 100%);
+  transform: rotate(var(--mid)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--mid) * -1))
+    translate(-50%, -50%);
+}
+
+/* Text im Bogen am äußeren Rand des Außenrings; mit Umriss, damit er über jedem Hintergrund lesbar bleibt. */
+.pie-menu__arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: var(--pie-content-opacity, 100%);
+}
+
+/* Einstellungen „Eigene Schriftfarbe“ und „Rand um die Schrift“. */
+.pie-menu[data-text-color] .pie-menu__label,
+.pie-menu [data-text-color] .pie-menu__label {
+  color: var(--pie-text-color);
+}
+
+.pie-menu[data-text-color] .pie-menu__arc text,
+.pie-menu [data-text-color] .pie-menu__arc text {
+  fill: var(--pie-text-color);
+}
+
+.pie-menu[data-outline='off'] .pie-menu__arc text,
+.pie-menu [data-outline='off'] .pie-menu__arc text {
+  stroke: none;
+}
+
+.pie-menu__arc text {
+  fill: var(--color-text);
+  stroke: var(--color-background);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: calc(var(--arc-size, 11px) * var(--label-scale, 1));
+  font-weight: 700;
+}
+
+.pie-menu__icon {
+  width: calc(20px * var(--label-scale, 1) * var(--icon-scale, 1));
+  height: calc(20px * var(--label-scale, 1) * var(--icon-scale, 1));
+}
+
+/* Vorschau im Einstellungsfenster: gleiche Torte, aber mitten im Rahmen statt über dem Bildschirm. */
+.pie-menu--preview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: auto;
+}
+
+/* Wunsch 2026-12-15: das Teleporter-Icon von Transport ist 4 px größer als die übrigen Stücke. */
+.pie-menu__icon--transport {
+  width: 24px;
+  height: 24px;
+}
+
+/* Apps ohne gezeichnetes Icon zeigen ihr Kurzsymbol (AppSymbol). */
+span.pie-menu__icon {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pie-menu__label {
+  /* Ein Zeilenumbruch im Text (z. B. „Alles“ / „auswählen“) bleibt erhalten, damit Symbol und
+     Text als schmaler Block in das Stück passen. */
+  white-space: pre-line;
+  max-width: calc(84px * var(--label-scale, 1));
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  text-align: center;
+  font-size: calc(11px * var(--label-scale, 1));
+  font-weight: 700;
+}
+
+.pie-menu__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--core);
+  height: var(--core);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent);
+  cursor: pointer;
+  translate: -50% -50%;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.pie-menu__core:hover,
+.pie-menu__core:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-background);
+  outline: none;
+}
+
+.pie-menu__core-icon {
+  width: 40%;
+  height: 40%;
+}
+
+.pie-menu__core-logo {
+  width: 100%;
+  height: 100%;
+  transition: filter 0.2s;
+}
+
+/* Das Logo füllt die Mitte ganz und hat feste Farben, darum hellt es beim Überfahren selbst auf. */
+.pie-menu__core:hover .pie-menu__core-logo,
+.pie-menu__core:focus-visible .pie-menu__core-logo {
+  filter: brightness(1.35);
+}
+
+@keyframes pie-menu-sweep {
+  from {
+    opacity: 0;
+    rotate: -40deg;
+    scale: 0.6;
+  }
+}
+
+/* Der Außenring schwingt aus der inneren Torte heraus. */
+@keyframes pie-menu-ring-in {
+  from {
+    opacity: 0;
+    rotate: -25deg;
+    scale: 0.62;
+  }
+}
+
+/* Lage im Stück „Weg vom Rand“: etwas näher zur Mitte, der Text bricht um, statt an die Seiten
+   des Stücks zu stoßen. */
+/* Nicht im Ring von „Neu“: Dort sitzen Symbol und Name immer genau in der Ringmitte. */
+.pie-menu[data-layout='inner'] .pie-menu__pie:not(.pie-menu__pie--actions) .pie-menu__content {
+  transform: rotate(var(--mid)) translateY(calc((var(--radius) - 10px) * -1))
+    rotate(calc(var(--mid) * -1)) translate(-50%, -50%);
+}
+
+/* Anzeige der Stücke (Einstellung „Aussehen“). Ein Stück ohne Symbol zeigt immer seinen Text. */
+.pie-menu[data-display='icons']
+  .pie-menu__content:not(.pie-menu__content--no-icon)
+  .pie-menu__label,
+.pie-menu[data-display='text'] .pie-menu__icon {
+  display: none;
+}
+
+/* Wahlbare Auftritte; „sweep“ ist der Standard weiter oben. */
+.pie-menu[data-animation='pop'] .pie-menu__slice,
+.pie-menu[data-animation='pop'] .pie-menu__arc,
+.pie-menu[data-animation='pop'] .pie-menu__divider {
+  animation: pie-menu-pop calc(0.3s * var(--anim-factor, 1)) cubic-bezier(0.2, 1.6, 0.4, 1)
+    backwards;
+  animation-delay: 0s;
+}
+
+.pie-menu[data-animation='fade'] .pie-menu__slice,
+.pie-menu[data-animation='fade'] .pie-menu__arc,
+.pie-menu[data-animation='fade'] .pie-menu__divider {
+  /* Länger als die anderen, sonst sieht man das weiche Erscheinen nicht; die leichte Staffelung
+     macht es sichtbar, ohne dass man auf das Menü warten muss. */
+  animation: pie-menu-fade calc(0.7s * var(--anim-factor, 1)) ease-out backwards;
+  animation-delay: calc(var(--i) * 60ms * var(--anim-factor, 1));
+}
+
+.pie-menu[data-animation='spin'] .pie-menu__slice,
+.pie-menu[data-animation='spin'] .pie-menu__arc,
+.pie-menu[data-animation='spin'] .pie-menu__divider {
+  animation: pie-menu-spin calc(0.55s * var(--anim-factor, 1)) cubic-bezier(0.2, 1, 0.3, 1)
+    backwards;
+  animation-delay: calc(var(--i) * 30ms * var(--anim-factor, 1));
+}
+
+/* Vier weitere Auftritte (2026-12-22). */
+.pie-menu[data-animation='zoom'] .pie-menu__slice,
+.pie-menu[data-animation='zoom'] .pie-menu__arc,
+.pie-menu[data-animation='zoom'] .pie-menu__divider {
+  animation: pie-menu-zoom calc(0.4s * var(--anim-factor, 1)) cubic-bezier(0.2, 0.9, 0.3, 1)
+    backwards;
+  animation-delay: calc(var(--i) * 30ms * var(--anim-factor, 1));
+}
+
+.pie-menu[data-animation='drop'] .pie-menu__slice,
+.pie-menu[data-animation='drop'] .pie-menu__arc,
+.pie-menu[data-animation='drop'] .pie-menu__divider {
+  animation: pie-menu-drop calc(0.45s * var(--anim-factor, 1)) cubic-bezier(0.3, 1.5, 0.5, 1)
+    backwards;
+  animation-delay: calc(var(--i) * 50ms * var(--anim-factor, 1));
+}
+
+.pie-menu[data-animation='bounce'] .pie-menu__slice,
+.pie-menu[data-animation='bounce'] .pie-menu__arc,
+.pie-menu[data-animation='bounce'] .pie-menu__divider {
+  animation: pie-menu-bounce calc(0.6s * var(--anim-factor, 1)) ease-out backwards;
+  animation-delay: calc(var(--i) * 40ms * var(--anim-factor, 1));
+}
+
+.pie-menu[data-animation='wave'] .pie-menu__slice,
+.pie-menu[data-animation='wave'] .pie-menu__arc,
+.pie-menu[data-animation='wave'] .pie-menu__divider {
+  animation: pie-menu-wave calc(0.5s * var(--anim-factor, 1)) ease-out backwards;
+  animation-delay: calc(var(--i) * 90ms * var(--anim-factor, 1));
+}
+
+.pie-menu[data-animation='none'] .pie-menu__slice,
+.pie-menu[data-animation='none'] .pie-menu__arc,
+.pie-menu[data-animation='none'] .pie-menu__divider {
+  animation: none;
+}
+
+/* Von außen heran: erst zu groß, dann auf die richtige Größe. */
+@keyframes pie-menu-zoom {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+/* Von oben herunter, mit leichtem Nachfedern durch die Kurve. */
+@keyframes pie-menu-drop {
+  from {
+    opacity: 0;
+    translate: 0 -40px;
+  }
+}
+
+/* Wächst über die Größe hinaus, schrumpft zurück und setzt sich. */
+@keyframes pie-menu-bounce {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+  }
+
+  55% {
+    opacity: 1;
+    scale: 1.12;
+  }
+
+  80% {
+    scale: 0.96;
+  }
+}
+
+/* Die Button erscheinen nacheinander wie eine Welle um die Torte. */
+@keyframes pie-menu-wave {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes pie-menu-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@keyframes pie-menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pie-menu-spin {
+  from {
+    opacity: 0;
+    rotate: 180deg;
+    scale: 0.3;
+  }
+}
+
+/*
+ * Ohne Windows-Animationen bleibt die echte Torte still, außer man schaltet sie ein
+ * (`data-motion='always'`). Die Beispiele im Einstellungsfenster bewegen sich immer.
+ */
+/* Abgang nach der Wahl: wirkt auf beide Kreise zugleich und bleibt am Ende stehen. */
+.pie-menu[data-leaving] .pie-menu__pie {
+  animation-duration: calc(180ms * var(--anim-factor, 1));
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-in;
+  pointer-events: none;
+}
+
+.pie-menu[data-leaving='fade'] .pie-menu__pie {
+  animation-name: pie-menu-out-fade;
+}
+
+.pie-menu[data-leaving='shrink'] .pie-menu__pie {
+  animation-name: pie-menu-out-shrink;
+}
+
+.pie-menu[data-leaving='spin'] .pie-menu__pie {
+  animation-name: pie-menu-out-spin;
+}
+
+@keyframes pie-menu-out-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pie-menu-out-shrink {
+  to {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes pie-menu-out-spin {
+  to {
+    opacity: 0;
+    scale: 0.6;
+    rotate: 90deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pie-menu:not(.pie-menu--preview, [data-motion='always']) {
+    transition: none;
+  }
+
+  .pie-menu:not(.pie-menu--preview, [data-motion='always']) .pie-menu__arc,
+  .pie-menu:not(.pie-menu--preview, [data-motion='always']) .pie-menu__divider,
+  .pie-menu:not(.pie-menu--preview, [data-motion='always']) .pie-menu__slice,
+  .pie-menu:not(.pie-menu--preview, [data-motion='always']) .pie-menu__pie--ring .pie-menu__slice {
+    animation: none;
+  }
+}
+
+/* Echtes Programmsymbol eines Favoriten: bunt und in der Größe der anderen Symbole. */
+.pie-menu__icon--app {
+  object-fit: contain;
+}

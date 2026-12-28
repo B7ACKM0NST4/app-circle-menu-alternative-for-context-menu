@@ -1,0 +1,56 @@
+[package]
+name = "circle-menu-alternative-for-context-menu"
+version = "0.1.0"
+description = "Circle Menu"
+authors = ["B7ACKM0NST4"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "circle_menu_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-autostart = "2.7.0"
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+zip = { version = "9.10.0", default-features = false, features = ["deflate"] }
+base64 = "0.22"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Dieselben Fassungen, die Tauri selbst mitbringt.
+gtk = "0.19"
+gdkx11 = "0.19"
+# Maus und Tasten abfangen, Fenster abfragen, Klicks und Tasten nachstellen.
+x11rb = { version = "0.14", features = ["xkb", "xtest"] }
+# Bildschirmleser-Schnittstelle AT-SPI: Welche Datei liegt unter der Maus?
+zbus = "5"
+# Vom Terminal lösen, damit das Programm dessen Schließen übersteht.
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101.0", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Dwm", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_System_LibraryLoader", "Win32_UI_Accessibility", "Win32_System_Com", "Win32_System_DataExchange", "Win32_System_Variant", "Win32_System_Ole", "Win32_System_Threading", "Win32_System_Registry", "Win32_UI_Shell", "Win32_System_Console"] }
+winreg = "0.55"
+
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+# Kein Abbruch bei einem Fehler: `crash::guarded` fängt ihn ab, und das Programm läuft weiter.
+panic = "unwind"
+strip = true

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+<rect width="420" height="240" rx="12" fill="#14202e"/>
+<path fill="#3a86ff" d="M 151.2 54.0 A 66 66 0 0 1 207.7 152.0 L 171.0 131.6 A 24 24 0 0 0 150.4 96.0 Z"/><text x="189.0" y="101.5" fill="#fff">Internet</text>
+<path fill="#2b3f55" d="M 206.6 154.0 A 66 66 0 0 1 93.4 154.0 L 129.4 132.4 A 24 24 0 0 0 170.6 132.4 Z"/><text x="150.0" y="169" fill="#fff">Büro</text>
+<path fill="#2b3f55" d="M 92.3 152.0 A 66 66 0 0 1 148.8 54.0 L 149.6 96.0 A 24 24 0 0 0 129.0 131.6 Z"/><text x="111.0" y="101.5" fill="#fff">Spiele</text>
+<circle cx="150" cy="120" r="19" fill="#3a86ff"/>
+<path fill="#2f5f9e" d="M 132.5 9.4 A 112 112 0 0 1 214.2 28.3 L 191.3 61.0 A 72 72 0 0 0 138.7 48.9 Z"/><text x="170.7" y="34.4" fill="#fff">Chrome</text>
+<path fill="#2f5f9e" d="M 217.4 30.6 A 112 112 0 0 1 260.6 102.5 L 221.1 108.7 A 72 72 0 0 0 193.3 62.5 Z"/><text x="228.9" y="76.6" fill="#fff">Firefox</text>
+<path fill="#2f5f9e" d="M 261.2 106.4 A 112 112 0 0 1 239.4 187.4 L 207.5 163.3 A 72 72 0 0 0 221.5 111.2 Z"/><text x="238.9" y="147.8" fill="#fff">Mail</text>
+<text x="345" y="112" fill="#fff" font-size="15">Kategorie anklicken,</text>
+<text x="345" y="134" fill="#fff" font-size="15">Programm starten</text>
+</svg>

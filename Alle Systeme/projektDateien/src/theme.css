@@ -1,0 +1,232 @@
+/*
+ * Farben für Torte und Einstellungsfenster; die Namen kommen aus PieMenu.css.
+ *
+ * Ohne `data-theme` am <html> folgt alles dem Windows-Design (hell oder dunkel und die
+ * Akzentfarbe). Mit `data-theme` gilt eines der eigenen Themes unabhängig von Windows.
+ */
+/*
+ * Die Farben sind als echte Farbwerte angemeldet, nur dann kann der Browser sie überblenden.
+ * Ohne das springt ein Theme-Wechsel von einem Bild auf das nächste.
+ */
+@property --color-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0067c0;
+}
+
+@property --color-danger {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c42b1c;
+}
+
+@property --color-warning {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #9d5d00;
+}
+
+@property --color-window {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f3f3f3;
+}
+
+@property --color-background {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --color-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1a1a1a;
+}
+
+/*
+ * Nur der Wechsel zum Theme „Hell“ blendet im Einstellungsfenster über 5 Sekunden langsam über
+ *; alle anderen Wechsel springen sofort. Es zählt der Stil nach dem Wechsel,
+ * darum steht die Blende hier und nicht an den anderen Themes. Die Torte selbst überblendet nicht,
+ * sie soll sofort richtig aussehen. Die Blende läuft auch bei ausgeschalteten Windows-Animationen,
+ * weil sie bestellt ist.
+ */
+:root[data-theme='light']:not(.is-overlay) {
+  transition:
+    --color-accent 5s ease,
+    --color-danger 5s ease,
+    --color-warning 5s ease,
+    --color-window 5s ease,
+    --color-background 5s ease,
+    --color-text 5s ease;
+}
+
+:root {
+  --color-accent: #0067c0;
+  --color-danger: #c42b1c;
+  --color-warning: #9d5d00;
+  --color-window: #f3f3f3;
+  --color-background: #ffffff;
+  --color-text: #1a1a1a;
+  color-scheme: light dark;
+}
+
+/* Die Windows-Akzentfarbe, wo der Browser sie kennt. */
+@supports (color: AccentColor) {
+  :root:not([data-theme]) {
+    --color-accent: AccentColor;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-danger: #ff99a4;
+    --color-warning: #fce100;
+    --color-window: #2b2b2b;
+    --color-background: #202020;
+    --color-text: #ffffff;
+  }
+
+  @supports not (color: AccentColor) {
+    :root:not([data-theme]) {
+      --color-accent: #60cdff;
+    }
+  }
+}
+
+:root[data-theme='light'] {
+  --color-accent: #0067c0;
+  --color-danger: #c42b1c;
+  --color-warning: #9d5d00;
+  --color-window: #f3f3f3;
+  --color-background: #ffffff;
+  --color-text: #1a1a1a;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-accent: #60cdff;
+  --color-danger: #ff99a4;
+  --color-warning: #fce100;
+  --color-window: #2b2b2b;
+  --color-background: #202020;
+  --color-text: #ffffff;
+  color-scheme: dark;
+}
+
+:root[data-theme='ocean'] {
+  --color-accent: #4cc9f0;
+  --color-danger: #ff8fa3;
+  --color-warning: #ffd166;
+  --color-window: #12304d;
+  --color-background: #0b1e33;
+  --color-text: #e6f1ff;
+  color-scheme: dark;
+}
+
+:root[data-theme='forest'] {
+  --color-accent: #7bd88f;
+  --color-danger: #ff9a8a;
+  --color-warning: #f2c14e;
+  --color-window: #183326;
+  --color-background: #10231a;
+  --color-text: #e8f5ec;
+  color-scheme: dark;
+}
+
+/* Die bekannten Editor-Paletten: Dracula, Nord, Monokai und Gruvbox (dunkel). */
+:root[data-theme='dracula'] {
+  --color-accent: #bd93f9;
+  --color-danger: #ff5555;
+  --color-warning: #f1fa8c;
+  --color-window: #44475a;
+  --color-background: #282a36;
+  --color-text: #f8f8f2;
+  color-scheme: dark;
+}
+
+:root[data-theme='nord'] {
+  --color-accent: #88c0d0;
+  --color-danger: #bf616a;
+  --color-warning: #ebcb8b;
+  --color-window: #3b4252;
+  --color-background: #2e3440;
+  --color-text: #eceff4;
+  color-scheme: dark;
+}
+
+:root[data-theme='monokai'] {
+  --color-accent: #a6e22e;
+  --color-danger: #f92672;
+  --color-warning: #e6db74;
+  --color-window: #3e3d32;
+  --color-background: #272822;
+  --color-text: #f8f8f2;
+  color-scheme: dark;
+}
+
+:root[data-theme='gruvbox'] {
+  --color-accent: #fabd2f;
+  --color-danger: #fb4934;
+  --color-warning: #fe8019;
+  --color-window: #3c3836;
+  --color-background: #282828;
+  --color-text: #ebdbb2;
+  color-scheme: dark;
+}
+
+:root[data-theme='sunset'] {
+  --color-accent: #ff9e64;
+  --color-danger: #ff7a90;
+  --color-warning: #ffd36b;
+  --color-window: #40213f;
+  --color-background: #2a1530;
+  --color-text: #fff0e6;
+  color-scheme: dark;
+}
+
+/*
+ * Farbe für das Stück, das man gerade in der Reihenfolge verschiebt: grün. Bei den grünen Themes
+ * (Wald, Monokai) würde Grün mit dem Akzent verschmelzen, dort gilt dafür Blau.
+ */
+:root {
+  --color-moved: #1a7f37;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-moved: #7bd88f;
+  }
+}
+
+:root[data-theme='dark'],
+:root[data-theme='ocean'],
+:root[data-theme='dracula'],
+:root[data-theme='nord'],
+:root[data-theme='gruvbox'],
+:root[data-theme='sunset'] {
+  --color-moved: #7bd88f;
+}
+
+:root[data-theme='forest'],
+:root[data-theme='monokai'] {
+  --color-moved: #4cc2ff;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: 'Segoe UI Variable', 'Segoe UI', sans-serif;
+}
+
+/* Das Overlay-Fenster ist durchsichtig; nur die Torte soll sichtbar sein. */
+html.is-overlay,
+html.is-overlay body {
+  background: transparent;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+}

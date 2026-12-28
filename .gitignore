@@ -1,0 +1,27 @@
+# Entsteht beim Bauen neu
+node_modules/
+dist/
+target/
+gen/
+*.log
+__pycache__/
+
+# Fertige Programme und Pakete kommen unter „Releases“
+**/programmeFertigUndPlugins/*
+!**/programmeFertigUndPlugins/README.md
+fertig/
+*.zip
+*.exe
+*.zst
+*.deb
+
+# Eigene Notizen und Ablage
+paralleleArbeiten/
+docs/archiv/
+screenshots/
+Bildschirmfoto*.png
+/Windows 11/projektDateien/
+/Cachy OS/adminVersion/projektDateien/
+
+# Geheimnisse
+.env*

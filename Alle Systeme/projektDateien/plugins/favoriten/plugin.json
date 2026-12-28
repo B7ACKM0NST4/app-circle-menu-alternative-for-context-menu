@@ -1,0 +1,16 @@
+{
+  "id": "mt-favoriten",
+  "name": "Own Apps",
+  "version": "1.15.4",
+  "description": "Lieblingsprogramme schnell aus dem Circle Menu starten: Kategorien, Zurück und Schließen.",
+  "details": "Deine Lieblingsprogramme direkt im Circle Menu.\n• Ein Klick auf die Mitte des Kreises zeigt die Favoriten.\n• Sortiere sie in Kategorien mit eigener Farbe, z. B. Internet oder Büro.\n• Ein Klick auf eine Kategorie öffnet den Außenring mit ihren Programmen.\n• Stelle ein, wie „Zurück“ und „Schließen“ erscheinen.\nEinrichten: „Einstellungen“ klicken und Programme aus der Liste wählen.\n\nProbleme, Bugs und Wünsche bitte im Discord melden.",
+  "permissions": ["menu", "settingsPage", "programs"],
+  "place": "tab",
+  "icon": "rocket",
+  "descriptions": {
+    "en": "Start favourite programs quickly from the Circle Menu: categories, Back and Close."
+  },
+  "detailTexts": {
+    "en": "Your favourite programs right in the Circle Menu.\n• A click on the centre of the circle shows the favourites.\n• Sort them into categories with their own colour, e.g. Internet or Office.\n• A click on a category opens the outer ring with its programs.\n• Choose how “Back” and “Close” appear.\nSet-up: click “Settings” and pick programs from the list.\n\nPlease report problems, bugs and wishes on Discord."
+  }
+}

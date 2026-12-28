@@ -1,0 +1,1154 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  /* Breit genug, dass Beschreibungen nicht Zeile für Zeile umbrechen; bei maximiertem Fenster
+     bleibt noch ein Rand, damit Zeilen nicht über den ganzen Bildschirm laufen. */
+  max-width: 1280px;
+  /* Waagrecht bleibt der Inhalt in der Mitte, oben beginnt er immer an derselben Stelle. */
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.settings h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.settings fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  border-radius: 8px;
+}
+
+.settings__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings__field input {
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.settings__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings__checklist--scroll {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.settings__option small {
+  opacity: 0.6;
+}
+
+.settings__search {
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.settings__order {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 24px;
+}
+
+.settings__order li {
+  padding-left: 4px;
+}
+
+/*
+ * Zwei Farben zeigen, welcher Eintrag gemeint ist: Berührt man ihn in der Liste, leuchtet er dort
+ * und in der MenüTorte in der Warnfarbe; bewegt man ihn mit den Pfeilen, bleibt er in der
+ * Akzentfarbe markiert, wie beim Ziehen in der MenüTorte.
+ */
+.settings__order li {
+  border-left: 4px solid transparent;
+  border-radius: 4px;
+}
+
+.settings__order li:hover,
+.settings__order li:focus-within {
+  border-left-color: var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 25%, transparent);
+}
+
+.settings__order li.is-active {
+  border-left-color: var(--color-moved);
+  background: color-mix(in srgb, var(--color-moved) 25%, transparent);
+}
+
+.order-pie .pie-menu__slice.is-hovered {
+  background: var(--color-warning);
+  color: var(--color-background);
+  scale: 1.06;
+}
+
+.order-pie .pie-menu__slice.is-active {
+  background: var(--color-moved);
+  color: var(--color-background);
+  scale: 1.06;
+}
+
+.settings__order li > span:first-child {
+  display: inline-block;
+  min-width: 160px;
+}
+
+.settings__order-buttons {
+  display: inline-flex;
+  gap: 4px;
+}
+
+/* Vorschau mit Ziehgriffen: die Bühne hat feste Höhe, damit beim Ziehen nichts springt. */
+/* Beispielsymbole am linken Rand der Vorschau, in der Größe der Desktop-Symbole. */
+.desktop-samples {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.desktop-samples li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 96px;
+  text-align: center;
+}
+
+.desktop-samples__icon {
+  display: block;
+  color: var(--color-accent);
+}
+
+.size-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 460px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.size-frame {
+  position: relative;
+  aspect-ratio: 1;
+  outline: 1px dashed color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+
+.size-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--color-accent);
+  touch-action: none;
+}
+
+.size-handle--nw {
+  top: -7px;
+  left: -7px;
+  cursor: nwse-resize;
+}
+
+.size-handle--se {
+  right: -7px;
+  bottom: -7px;
+  cursor: nwse-resize;
+}
+
+.size-handle--ne {
+  top: -7px;
+  right: -7px;
+  cursor: nesw-resize;
+}
+
+.size-handle--sw {
+  bottom: -7px;
+  left: -7px;
+  cursor: nesw-resize;
+}
+
+/* Zusatztasten (Strg, Alt, Umschalt, Win) stehen umrandet, damit man sie sofort erkennt. */
+.hotkey__modifier {
+  /* Abstand zum Text rechts und links, damit der Rand nicht an den Buchstaben klebt. */
+  display: inline-block;
+  margin: 0 4px;
+  padding: 0 8px;
+  /* Die hohe Zeile des Textes soll die Taste selbst nicht aufblähen. */
+  line-height: 1.4;
+  border: 2px solid var(--color-accent);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.settings__hotkey-preview {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 2.2;
+}
+
+/* Höhere Zeilen im Hinweis, damit die umrandeten Tasten die Zeile darüber nicht berühren. */
+#hotkey-hint {
+  /* Abstand zum Feld darüber, damit die Tasten nicht an dessen Rand stoßen. */
+  margin-top: 10px;
+  line-height: 2.2;
+}
+
+/* Auf breitem Fenster stehen die Kästen nebeneinander, auf schmalem untereinander. */
+.settings__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+/*
+ * Aussehen: Die drei Kästen mit Beispielbild stehen immer untereinander, die
+ * Themes daneben. Auf schmalem Fenster rutschen die Themes unter die Kästen.
+ */
+.settings__appearance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.settings__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Kasten links, Beispielbild rechts daneben. */
+.settings__choice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.settings__choice-row > fieldset {
+  flex: 1;
+  margin: 0;
+}
+
+.mini-pie {
+  position: relative;
+  flex: none;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.settings__example-button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+/* Torte zum Ziehen links, die Liste mit den Pfeilen als Tastaturweg rechts. */
+.settings__order-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.settings__order-layout > .settings__order {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-pie {
+  position: relative;
+  flex: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.order-pie .pie-menu__slice.is-dragged {
+  background: var(--color-accent);
+  color: var(--color-background);
+  scale: 1.06;
+}
+
+.settings__path {
+  margin: 0;
+}
+
+.settings__path code {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.settings__profile-form {
+  display: flex;
+  gap: 8px;
+}
+
+.settings__profile-form input {
+  flex: 1;
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.settings__profiles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings__profiles li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+/* Kategorien stehen untereinander oder, bei breitem Fenster, nebeneinander. */
+.settings__categories {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings__categories[data-layout='side'] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
+}
+
+/* In den schmalen Spalten rutschen die Knöpfe eines Profils unter seinen Namen. */
+.settings__categories[data-layout='side'] li,
+.settings__categories[data-layout='side'] .settings__profile-buttons,
+.settings__categories[data-layout='side'] .settings__category-hotkey label {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Ohne das behalten Felder und Spalten ihre Wunschbreite und ragen aus dem Rahmen. */
+.settings__categories[data-layout='side'] .settings__category,
+.settings__categories[data-layout='side'] input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.settings__category {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  border-radius: 8px;
+}
+
+.settings__category-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.settings__category-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.settings__star {
+  color: var(--color-warning);
+  font-size: 1.1rem;
+}
+
+/* Nur der Favorit zeigt seinen Stern ständig; bei den anderen erscheint er erst beim Darüberfahren. */
+.settings__profiles li .settings__star[aria-pressed='false'] {
+  visibility: hidden;
+  opacity: 0.55;
+}
+
+.settings__profiles li:hover .settings__star[aria-pressed='false'],
+.settings__profiles li:focus-within .settings__star[aria-pressed='false'] {
+  visibility: visible;
+}
+
+/* Rückfrage beim Löschen: das native Dialogfenster liegt von selbst über allem. */
+.settings__dialog {
+  max-width: 460px;
+  padding: 20px;
+  border: 2px solid var(--color-accent);
+  border-radius: 10px;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.settings__dialog::backdrop {
+  background: color-mix(in srgb, black 45%, transparent);
+}
+
+.settings__dialog h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.settings__dialog-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tray-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.tray-preview {
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface, transparent));
+}
+
+.tray-preview li,
+.tray-preview__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+/* Ein Zeile mit aufgeklapptem Untermenü stapelt Überschrift und Einträge untereinander. */
+.tray-preview > li:has(> .tray-preview__sub) {
+  display: block;
+  padding: 0;
+}
+
+.tray-preview__sub {
+  margin: 0 0 4px 16px;
+  padding: 4px;
+  list-style: none;
+  border-left: 2px solid var(--color-accent);
+}
+
+.tray-preview li[data-category='true'] {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.tray-preview li[data-divider='true'] {
+  margin-bottom: 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+  border-radius: 4px 4px 0 0;
+}
+
+.settings__profile-theme {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.settings__category-hotkey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.settings__category-hotkey label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings__error {
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.settings__profile-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settings__profile-place {
+  overflow-wrap: anywhere;
+  opacity: 0.65;
+}
+
+.settings__profile-buttons {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.settings__swatch {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+  border-radius: 4px;
+}
+
+.settings__swatch i {
+  width: 16px;
+  height: 16px;
+}
+
+.settings__note {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Warnungen heben sich vom Kleingedruckten ab. */
+.settings__note--warning {
+  padding: 6px 10px;
+  border-left: 4px solid var(--color-warning);
+  font-weight: 700;
+  opacity: 1;
+}
+
+/*
+ * Alle Knöpfe im Einstellungsfenster sehen gleich aus: Rahmen und Tönung in der Akzentfarbe
+ *. Ausgenommen sind die Reiter, die Stücke der Torte und das Beispielbild, die
+ * ihr eigenes Aussehen haben. `:where` hält die Regel schwach, damit Sonderformen sie überstimmen.
+ */
+:where(.settings button:not(.tabs__tab, .pie-menu__slice, .pie-menu__core)) {
+  padding: 8px 16px;
+  border: 2px solid var(--btn-color, var(--color-accent));
+  border-radius: 8px;
+  background: color-mix(
+    in srgb,
+    var(--btn-color, var(--color-accent)) 18%,
+    var(--color-background)
+  );
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:where(.settings button:not(.tabs__tab, .pie-menu__slice, .pie-menu__core)):hover:not(:disabled),
+:where(.settings button:not(.tabs__tab, .pie-menu__slice, .pie-menu__core)):focus-visible {
+  background: var(--btn-color, var(--color-accent));
+  color: var(--color-background);
+  outline: none;
+}
+
+/*
+ * Auf der Seite „Profile“ sind die Knöpfe klein und nach ihrer Wirkung gefärbt:
+ * Akzent = benutzen oder speichern, Orange = überschreibt etwas, Rot = löscht, leise = Nebensache.
+ */
+.btn-small {
+  padding: 3px 10px;
+  border-width: 1px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.btn-danger {
+  --btn-color: var(--color-danger);
+}
+
+.btn-warning {
+  --btn-color: var(--color-warning);
+}
+
+.btn-solid {
+  background: var(--btn-color, var(--color-accent));
+  color: var(--color-background);
+}
+
+.btn-quiet {
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn-quiet:hover:not(:disabled),
+.btn-quiet:focus-visible {
+  border-color: var(--btn-color, var(--color-accent));
+  background: color-mix(
+    in srgb,
+    var(--btn-color, var(--color-accent)) 18%,
+    var(--color-background)
+  );
+  color: var(--color-text);
+}
+
+/* Der Löschknopf steht mit Abstand am Ende, damit man ihn nicht aus Versehen trifft. */
+.btn-end {
+  margin-left: 16px;
+}
+
+:where(.settings button:not(.tabs__tab, .pie-menu__slice, .pie-menu__core)):disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Die kleinen Pfeile in der Liste brauchen weniger Platz. */
+.settings__order-buttons button {
+  padding: 4px 10px;
+}
+
+/* Info-Seite: Bezeichnung links, Wert rechts. */
+.settings__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.settings__info-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 12px;
+}
+
+.settings__info dt {
+  font-weight: 600;
+}
+
+.settings__info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.settings__info a {
+  color: var(--color-accent);
+}
+
+/* Die einmalige Frage oben im Fenster fällt auf, ohne den Rest zu verdecken. */
+.settings__prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 2px solid var(--color-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-background));
+}
+
+.settings__prompt h2,
+.settings__prompt p {
+  margin: 0;
+}
+
+/* Zurücksetzen ist die größte Form. */
+.settings__reset {
+  align-self: flex-start;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+}
+
+.settings__quit {
+  align-self: flex-start;
+}
+
+/* Favoriten-Programme */
+.favorites__add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Breit genug, dass der Hinweis im Feld ganz zu lesen ist. */
+.favorites__add input {
+  flex: 1 1 18rem;
+  max-width: 28rem;
+}
+
+.icon-size-preview {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 8px 16px;
+}
+
+.favorites__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favorites__list > li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.favorites__app {
+  flex-wrap: wrap;
+}
+
+.favorites__categories {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+/* Favoriten: Kästen für die Kreise und Ziehen mit dem Zeiger */
+.favorites__picker {
+  position: relative;
+}
+
+.favorites__boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.favorites__box {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 2px dashed color-mix(in srgb, var(--color-text) 30%, transparent);
+  border-radius: 0.5rem;
+}
+
+.favorites__box.is-over {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+
+.favorites__box h4 {
+  margin: 0;
+}
+
+.favorites__items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favorites__items--scroll {
+  max-height: 14rem;
+  overflow-y: auto;
+}
+
+.favorites__all-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.favorites__text-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.favorites__item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.favorites__item.is-draggable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.favorites__chosen {
+  opacity: 0.7;
+}
+
+.favorites__ghost {
+  position: fixed;
+  z-index: 100;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  background: var(--color-accent);
+  color: var(--color-window);
+  pointer-events: none;
+  transform: translate(-50%, -120%);
+}
+
+/* Ziehbare Einträge (Variante B) tragen einen Griff, damit man sie von der Variante A unterscheidet. */
+.favorites__item.is-draggable::before {
+  content: '⠿';
+  margin-right: 0.5rem;
+  opacity: 0.6;
+}
+
+/* Name und Knöpfe umbrechen, statt über den Rand des Kastens hinauszuragen. */
+.favorites__item.is-draggable {
+  flex-wrap: wrap;
+}
+
+.favorites__item.is-draggable > span:first-child {
+  flex: 1 1 6rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Favoriten → Grundlagen: je Möglichkeit ein Beispielbild mit farbigen Markierungen */
+.nav-choice {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+}
+
+.nav-choice__legend {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.25rem 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-choice__core,
+.nav-choice__ring {
+  padding-left: 0.5rem;
+  border-left: 0.25rem solid;
+}
+
+.nav-choice__core {
+  border-color: var(--color-warning);
+}
+
+.nav-choice__ring {
+  border-color: var(--color-moved);
+}
+
+/*
+ * Mitte und Button im Kreis leuchten im Wechsel auf (Takt kommt aus dem Skript über data-hot);
+ * die passende Zeile daneben leuchtet mit. Ohne Wechsel („weniger Bewegung“) sind beide an.
+ */
+.nav-preview .pie-menu__core,
+.nav-preview [data-id='__back'],
+.nav-preview [data-id='__close'] {
+  transition:
+    box-shadow 0.3s,
+    background-color 0.3s;
+}
+
+.nav-choice[data-hot='core'] .pie-menu__core,
+.nav-choice[data-hot='both'] .pie-menu__core {
+  background: color-mix(in srgb, var(--color-warning) 45%, transparent);
+  outline: 3px solid var(--color-warning);
+}
+
+.nav-choice[data-hot='ring'] [data-id='__back'],
+.nav-choice[data-hot='ring'] [data-id='__close'],
+.nav-choice[data-hot='both'] [data-id='__back'],
+.nav-choice[data-hot='both'] [data-id='__close'] {
+  background: color-mix(in srgb, var(--color-moved) 45%, transparent);
+  outline: 3px solid var(--color-moved);
+  outline-offset: -3px;
+}
+
+.nav-choice__core,
+.nav-choice__ring {
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.nav-choice[data-hot='core'] .nav-choice__core,
+.nav-choice[data-hot='ring'] .nav-choice__ring,
+.nav-choice[data-hot='both'] .nav-choice__core,
+.nav-choice[data-hot='both'] .nav-choice__ring {
+  opacity: 1;
+}
+
+/* Bild zur Ansicht der Profile: Kategorien als Kästen mit beschrifteten Profilen. */
+.layout-preview {
+  flex: none;
+  width: 10rem;
+  height: 6.5rem;
+  fill: var(--color-text);
+  font-size: 9px;
+}
+
+.layout-preview__box {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5px;
+}
+
+.layout-preview__title {
+  fill: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.layout-preview__row {
+  fill: color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+/* Programme: Beispielbild zu „Windows-Programme“ und „Weitere Programme“ */
+/* Beispielbilder neben den Optionen in „Allgemein“ */
+.settings__option .option-preview {
+  flex: none;
+  width: 3.4rem;
+  height: 2.6rem;
+}
+
+.settings__option .option-preview--wide {
+  width: 5rem;
+  height: 3.4rem;
+}
+
+.program-example {
+  margin: 0 0 0.75rem;
+}
+
+.program-example svg {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+}
+
+/* Favoriten-Kategorien: Farbwähler und die schon benutzten Farben */
+.favorites__color {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.favorites__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+
+/* Zwei Optionen nebeneinander: die erste links, die zweite rechtsbündig. */
+.settings__option-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+/* Beispielbild zum Text im Außenring. */
+.ring-text-preview {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+}
+
+.ring-text-preview__core {
+  fill: color-mix(in srgb, var(--color-accent) 15%, var(--color-background));
+}
+
+.ring-text-preview__slice {
+  fill: color-mix(in srgb, var(--color-accent) 30%, var(--color-background));
+  stroke: var(--color-background);
+  stroke-width: 2px;
+}
+
+.ring-text-preview__icon {
+  fill: var(--color-accent);
+}
+
+.ring-text-preview__text {
+  fill: var(--color-text);
+  font-weight: 700;
+}
+
+/* Warnung vor Spielen: rote Schrift, immer lesbar. */
+.settings__note--danger {
+  color: #ff4d4f;
+  font-weight: 700;
+}
+
+.settings__try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.settings__mouse-combination {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.favorites__swatch {
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.favorites__swatch:hover,
+.favorites__swatch.is-chosen {
+  opacity: 1;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* Kasten einer Kategorie mit eigener Farbe: gleicher Ton wie in der Torte */
+.favorites__box[data-colored='on'] {
+  border-color: var(--box-color);
+  background: color-mix(in srgb, var(--box-color) 25%, transparent);
+}
+
+.favorites__box[data-colored='on'] .favorites__item {
+  border-left: 4px solid var(--box-color);
+}
+
+.plugin-frame {
+  width: 100%;
+  height: 320px;
+  border: 1px solid currentcolor;
+  border-radius: 6px;
+}
+
+/* Das geöffnete Plugin bekommt in seinem Eintrag eine eigene Zeile in voller Breite. */
+.settings__profiles li:has(> .plugin-frame, > [role='alert']) {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.settings__profiles li:has(> .plugin-frame) > .settings__profile-name {
+  flex: 1;
+}
+
+/* Alle Button eines Plugins stehen gemeinsam rechts, auch ohne „Öffnen“. */
+.plugin-actions {
+  flex-shrink: 0;
+  align-items: center;
+  margin-left: auto;
+  padding-left: 12px;
+}
+
+.plugin-details {
+  /* Zeilenumbrüche aus der plugin.json bleiben erhalten. */
+  white-space: pre-line;
+}
+
+.plugin-preview {
+  display: block;
+  width: min(100%, 420px);
+  border-radius: 6px;
+}
+
+.plugin-author {
+  margin: 4px 0 0;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+.plugin-author div {
+  display: flex;
+  align-items: center;
+}
+
+/* Sonst fiele das Leerzeichen hinter dem Doppelpunkt weg. */
+.plugin-author dt {
+  white-space: pre;
+}
+
+.plugin-author dd {
+  margin: 0;
+  user-select: text;
+}
+
+.plugin-author dd button {
+  margin-left: 8px;
+}
+
+.plugin-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 24px;
+  border: 2px dashed color-mix(in srgb, var(--color-text) 40%, transparent);
+  border-radius: 10px;
+}
+
+.plugin-drop[data-hovered='true'] {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+
+.plugin-drop p {
+  margin: 0;
+}
+
+/* Bild mit beiden Ringen; die Torte sitzt darin an fester Stelle. */
+.two-ring-preview {
+  position: relative;
+  max-width: 100%;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.settings__suggestions-title {
+  padding: 0;
+  font-weight: 600;
+}

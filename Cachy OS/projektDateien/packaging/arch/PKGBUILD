@@ -1,0 +1,55 @@
+# Maintainer: B7ACKM0NST4
+pkgname=circle-menu-alternative-for-context-menu
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Circle Menu: an alternative to the context menu for the desktop and the file manager'
+arch=('x86_64')
+license=('GPL-3.0-or-later')
+depends=('at-spi2-core' 'glib2' 'gtk-layer-shell' 'gtk3' 'libayatana-appindicator' 'webkit2gtk-4.1')
+# Die Erweiterung für den Rechtsklick passt nur zu der KWin-Version, mit der sie gebaut wurde. Nach einem
+# Plasma-Update das Paket neu bauen; bis dahin lehnt KWin sie ab, und der Rest läuft weiter.
+optdepends=('kwin: Rechtsklick auf dem KDE-Desktop')
+# So hieß das Paket früher.
+conflicts=('quick-select-menu')
+replaces=('quick-select-menu')
+makedepends=('cargo' 'kwin' 'nodejs' 'pnpm')
+# Tauri lädt seine Bibliotheken selbst; zusätzliches LTO von makepkg bricht C-Teile von Crates.
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz" "$pkgname.desktop" "$pkgname.sh"
+  "$pkgname-autostart.desktop")
+# Die Quelle entsteht bei jedem Bau neu aus dem Projekt (build.sh).
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  pnpm install --frozen-lockfile
+  cargo fetch --locked --manifest-path src-tauri/Cargo.toml
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  # CachyOS baut ab Werk für den eigenen Prozessor (`native`). So ein Paket stürzt auf anderen Rechnern
+  # sofort ab, darum gilt hier der kleinste gemeinsame Nenner aller 64-Bit-Prozessoren.
+  export RUSTFLAGS='-C target-cpu=x86-64'
+  export CFLAGS='-march=x86-64 -mtune=generic -O2 -pipe -fno-plt'
+  export CXXFLAGS="$CFLAGS"
+  CARGO_TARGET_DIR="$srcdir/target" pnpm tauri build --no-bundle -- --locked --offline
+  kwin-plugin/build.sh
+}
+
+package() {
+  install -Dm755 "target/release/$pkgname" -t "$pkgdir/usr/lib/$pkgname"
+  install -Dm755 "$pkgname.sh" "$pkgdir/usr/bin/$pkgname"
+  install -Dm644 "$pkgname.desktop" -t "$pkgdir/usr/share/applications"
+  install -Dm644 "$pkgname-autostart.desktop" "$pkgdir/etc/xdg/autostart/$pkgname.desktop"
+  cd "$pkgname-$pkgver"
+  install -Dm755 kwin-plugin/circlemenu_trigger.so -t "$pkgdir/usr/lib/qt6/plugins/kwin/plugins"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+  local size
+  for size in 32x32 128x128; do
+    install -Dm644 "src-tauri/icons/$size.png" \
+      "$pkgdir/usr/share/icons/hicolor/$size/apps/$pkgname.png"
+  done
+  install -Dm644 'src-tauri/icons/128x128@2x.png' \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/$pkgname.png"
+}

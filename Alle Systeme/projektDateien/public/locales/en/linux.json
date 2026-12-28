@@ -1,0 +1,93 @@
+{
+  "about": {
+    "intro": "A Circle Menu instead of the context menu for Linux. Tauri 2, React, Rust."
+  },
+  "settings": {
+    "trigger": {
+      "rightHold": "Hold right mouse button (a short click stays the normal menu)",
+      "rightClick": "Replace right click (Ctrl + right click opens the normal menu)"
+    },
+    "native": {
+      "legend": "Also open the normal context menu",
+      "hint": "This second trigger opens the normal context menu, even when the Circle Menu replaces the right click. The Circle Menu’s own trigger is disabled here."
+    },
+    "autostart": "Start at login",
+    "profiles": {
+      "adminWarning": "Note: Without administrator rights $t(appName) cannot save in system folders such as “/usr” or “/etc”."
+    },
+    "where": {
+      "always": "The Circle Menu always works on the desktop and in the file manager. In every other program, including games, the mouse stays completely normal unless you select the program here."
+    },
+    "programs": {
+      "systemTab": "System programs",
+      "system": {
+        "notepad": "Text editor",
+        "terminal": "Terminal"
+      },
+      "example": {
+        "systemTitle": "Text editor",
+        "otherTitle": "firefox",
+        "systemAlt": "Example: a system program, the text editor, with the Circle Menu over the text",
+        "otherAlt": "Example: another program, firefox, with the Circle Menu over the content",
+        "system": "System programs are the ones that come with Linux, such as the text editor, terminal or calculator. Tick one and the Circle Menu opens in that program, for example to copy and paste text.",
+        "other": "Other programs are everything you installed yourself, such as Firefox. You pick them by their program name (e.g. firefox). The Circle Menu only opens where you tick a box."
+      },
+      "hint": "The list shows installed and currently open programs. If one is missing, type its program name, e.g. firefox."
+    },
+    "order": {
+      "showMore": "Show the “More …” slot (normal context menu) in the Circle Menu",
+      "showMoreWarning": "Careful: without this slot and without a second trigger (tab “General”) you can only reach the normal context menu with Ctrl + right click.",
+      "showMoreOff": "You now open the normal context menu with Ctrl + right click or with the second trigger from the tab “General”.",
+      "views": {
+        "file": {
+          "text": "The mouse is over a file or folder (desktop, file manager): {{count}} slots."
+        },
+        "free": {
+          "text": "The mouse is over empty space (desktop, file manager): {{count}} slots."
+        },
+        "program": {
+          "text": "The mouse is in a program from your list, such as the text editor or calculator: {{count}} slots."
+        }
+      }
+    },
+    "theme": {
+      "system": "Follow the system theme",
+      "systemHint": "Light or dark and the accent colour come from the system."
+    },
+    "animation": {
+      "hint": "If animations are turned off in the system settings, the Circle Menu’s animations are off by default too. The example on the right still moves so you can see your choice.",
+      "always": "Show animations even if the system has them turned off",
+      "calmWarning": "Careful: animations are turned off in the system settings. That is why your Circle Menu stays still even though the example moves. Tick the box below so the chosen animation also runs in the real circle."
+    },
+    "generalTabs": {
+      "windows": "Normal menu"
+    },
+    "cards": {
+      "windows": {
+        "title": "Normal context menu"
+      },
+      "system": {
+        "hint": "Programs that come with Linux. When switched on, the Circle Menu opens there."
+      }
+    },
+    "choice": {
+      "rightHold": {
+        "note": "A short click stays the normal menu."
+      },
+      "rightClick": {
+        "note": "Ctrl + right click opens the normal menu."
+      },
+      "none": {
+        "note": "Normal menu only through “More …” or Ctrl + right click."
+      }
+    },
+    "uiTheme": {
+      "autoHint": "Follow the system"
+    },
+    "language": {
+      "auto": {
+        "note": "As set in the system."
+      }
+    }
+  }
+}

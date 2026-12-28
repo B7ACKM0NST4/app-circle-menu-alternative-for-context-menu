@@ -1,0 +1,704 @@
+{
+  "appName": "Circle Menu",
+  "about": {
+    "tabs": {
+      "info": "Info",
+      "dev": "Dev"
+    },
+    "intro": "Circle Menu statt Kontextmenü für Windows 11. Tauri 2, React, Rust.",
+    "discord": "Discord-Server",
+    "profile": "GitHub-Profil",
+    "project": "GitHub-Projekt",
+    "version": "Version",
+    "missing": "folgt später",
+    "author": "Entwickler",
+    "report": "Probleme, Bugs und Wünsche bitte im Discord melden.",
+    "logo": "Logo von {{name}}",
+    "developer": "Entwickler von Circle Menu",
+    "ask": "Fragen, Probleme oder Feature-Wünsche?",
+    "askDiscord": "Frag mich am besten im Discord.",
+    "toDiscord": "Zum Discord",
+    "website": "Webseite",
+    "safe": "Läuft ohne Adminrechte · Tastatur wird nie mitgeschrieben."
+  },
+  "shortcut": {
+    "title": "Desktop-Verknüpfung anlegen?",
+    "text": "Mit einer Verknüpfung auf dem Desktop startest du das $t(appName) jederzeit mit einem Doppelklick. Du kannst es später unter „Allgemein“ ändern.",
+    "yes": "Ja, anlegen",
+    "no": "Nein, danke",
+    "failed": "Die Verknüpfung konnte nicht angelegt werden.",
+    "option": "Verknüpfung auf dem Desktop",
+    "previewTitle": "So sieht die Verknüpfung aus",
+    "previewHint": "Dasselbe Logo wie oben links, auch in der Taskleiste und im Startmenü."
+  },
+  "settings": {
+    "title": "$t(appName) – Einstellungen",
+    "trigger": {
+      "legend": "So öffnet sich das Circle Menu",
+      "middleButton": "Mittlere Maustaste",
+      "rightHold": "Rechte Maustaste halten (kurzer Klick bleibt das Windows-Menü)",
+      "rightClick": "Rechtsklick ersetzen (das Windows-Menü ist gesperrt, solange das Programm läuft)",
+      "xButton1": "Maus-Seitentaste „Zurück“",
+      "xButton2": "Maus-Seitentaste „Vor“",
+      "hotkey": "Tastenkombination",
+      "hotkeyMouse": "Tastenkombination und Maustasten"
+    },
+    "preview": {
+      "none": "Kein zweiter Auslöser",
+      "middleButton": "Mittlere Maustaste (Mausrad drücken)",
+      "rightHold": "Rechte Maustaste gedrückt halten",
+      "rightClick": "Rechte Maustaste einmal klicken",
+      "xButton1": "Seitentaste „Zurück“ der Maus",
+      "xButton2": "Seitentaste „Vor“ der Maus",
+      "hotkey": "Tastenkombination, zum Beispiel Strg und eine Taste",
+      "hotkeyMouse": "Zusatztaste plus Maustaste, zum Beispiel Strg und die mittlere Maustaste",
+      "profile": {
+        "stacked": "Kategorien untereinander",
+        "side": "Kategorien nebeneinander"
+      },
+      "label": "Vorschau",
+      "text": "So sieht dein $t(appName) gerade aus. Jede Änderung unten wirkt sofort.",
+      "title": "Theme „{{theme}}“ · {{percent}} %"
+    },
+    "native": {
+      "legend": "Original-Windows-Menü zusätzlich öffnen",
+      "hint": "Mit diesem zweiten Auslöser öffnest du das normale Windows-Kontextmenü, auch wenn das Circle Menu den Rechtsklick ersetzt. Der Auslöser des Circle Menus ist hier gesperrt.",
+      "none": "Kein zweiter Auslöser",
+      "middleButton": "Mittlere Maustaste",
+      "xButton1": "Maus-Seitentaste „Zurück“",
+      "xButton2": "Maus-Seitentaste „Vor“",
+      "hotkey": "Tastenkombination (nur Tasten)",
+      "hotkeyMouse": "Zusatztaste plus Maustaste (zum Beispiel Strg + mittlere Maustaste)"
+    },
+    "textAll": {
+      "legend": "Text in allen Programmen anzeigen",
+      "on": "Text bei allen anzeigen",
+      "off": "Text bei allen ausblenden",
+      "hint": "Schaltet den Text bei allen Programmen auf einmal ein oder aus. Danach kannst du ihn bei einzelnen Programmen im Schritt 2 mit dem Haken „Text“ wieder umschalten."
+    },
+    "ringText": {
+      "legend": "Text im Ring",
+      "preview": "Beispielbild: drei Felder mit dem gewählten Textplatz",
+      "sizeLegend": "Schriftgröße",
+      "sizeFixed": "Feste Schriftgröße",
+      "sizeFit": "Schriftgröße passt sich dem Feld an (lange Namen werden kleiner)",
+      "size": "Schriftgröße: {{px}} px",
+      "arc": "Außen: Bogen außerhalb des Rings",
+      "buttonOuter": "Im Feld, außen: Bogen am äußeren Rand des Feldes",
+      "buttonInner": "Im Feld, innen: Bogen am inneren Rand des Feldes",
+      "inside": "Im Feld, gerade unter dem Symbol",
+      "hint": "Gilt für alle Felder mit Symbol. Liegt der Bogen außerhalb, rückt der Außenring ein Stück ab, damit der Text dazwischen Platz hat. Bei „Nur Symbole“ erscheint kein Text.",
+      "ownColor": "Eigene Schriftfarbe",
+      "pickColor": "Schriftfarbe wählen",
+      "outline": "Dunkler Rand um die Schrift (beim Bogentext)"
+    },
+    "tryPie": {
+      "button": "$t(appName) ausprobieren",
+      "hint": "Öffnet das echte Circle Menu in der Mitte dieses Fensters, mit deinen aktuellen Einstellungen. Gewählte Felder tun dabei nichts. Mit Esc oder einem Klick daneben schließt es wieder."
+    },
+    "mouseCombination": {
+      "modifiers": "Zusatztasten, die gehalten werden",
+      "ctrl": "Strg",
+      "alt": "Alt",
+      "shift": "Umschalt",
+      "win": "Win",
+      "button": "Maustaste",
+      "needModifier": "Wähle mindestens eine Zusatztaste, sonst wäre jeder gewöhnliche Klick der Auslöser. Bis dahin bleibt der zweite Auslöser aus."
+    },
+    "holdMs": "Haltedauer in Millisekunden",
+    "suggestions": {
+      "legend": "Vorschläge zum Anklicken",
+      "standard": "Die Kombination ab Werk.",
+      "shiftSpace": "Mit einer Hand gut zu greifen.",
+      "altQ": "Kurz und nur mit der linken Hand.",
+      "winSpace": "Zwei Tasten direkt nebeneinander."
+    },
+    "keyboardOnly": "Unter KDE mit Wayland öffnet ein Rechtsklick auf den Desktop oder eine Tastenkombination das Circle Menu. In anderen Fenstern darf ein Programm Maustasten nicht abfangen, darum zeigt der Rechtsklick in Dolphin und anderen Programmen weiter das normale Menü. Der Kreis geht im Dateimanager Dolphin und in den Programmen auf, die du auswählst. Andere Programme können die Kombination nicht mehr selbst nutzen.",
+    "desktopRightClick": {
+      "option": "Rechtsklick auf den Desktop",
+      "hint": "Ab Werk an, zusätzlich zur Tastenkombination. Das normale Menü von KDE steht dann unter „Mehr …“."
+    },
+    "hotkey": "Tastenkombination (ins Feld klicken und drücken)",
+    "hotkeyMouse": "Maustaste in der Kombination",
+    "hotkeyMouseNone": "Keine, eine Taste verwenden (Feld oben)",
+    "hotkeyHintKeys": "Zusatztasten sind <mod>Strg</mod>, <mod>Alt</mod>, <mod>Umschalt</mod> und <mod>Win</mod>. Mindestens eine davon gehört dazu, plus Buchstabe, Ziffer, F1–F12 oder Leertaste.",
+    "hotkeyHint": "Zusatztasten sind <mod>Strg</mod>, <mod>Alt</mod>, <mod>Umschalt</mod> und <mod>Win</mod>. Mindestens eine davon gehört dazu, plus Buchstabe, Ziffer, F1–F12, Leertaste oder eine Maustaste. Für eine Maustaste wählst du sie unten in der Liste.",
+    "autostart": "Mit Windows starten",
+    "gameWarning": "Achtung bei Computer-Games: Das $t(appName) in einem Computer-Game zu aktivieren kann gefährlich sein. Anti-Cheat-Systeme könnten das Programm als Cheat werten und dein Spielkonto sperren. Es wird nicht empfohlen, das Programm für Computer-Games zu aktivieren. Die Nutzung geschieht auf eigene Gefahr. Es wird keine Haftung übernommen für Sperren, Verluste oder sonstige Schäden, die durch die Nutzung in einem Computer-Game entstehen.",
+    "plugins": {
+      "hint": "Plugins erweitern das $t(appName). Installiere nur Plugins, denen du vertraust. Ein Plugin ist eine ZIP-Datei mit plugin.json, info.json und main.js.",
+      "author": {
+        "name": "Name",
+        "email": "E-Mail",
+        "discord": "Discord",
+        "github": "GitHub",
+        "website": "Webseite"
+      },
+      "isolated": "Plugins laufen abgeschottet und dürfen nur, was du beim Installieren erlaubst.",
+      "blocked": "Das Plugin wurde angehalten, weil es seinen Rahmen verlassen wollte.",
+      "choose": "Plugin-ZIP wählen",
+      "chooseTitle": "ZIP-Datei des Plugins wählen",
+      "confirm": "{{name}} installieren?",
+      "wants": "Dieses Plugin möchte:",
+      "install": "Installieren",
+      "cancel": "Abbrechen",
+      "remove": "Entfernen",
+      "removeTitle": "{{name}} wirklich entfernen?",
+      "removeText": "Das Plugin und seine Seite verschwinden. Seine gespeicherten Daten bleiben erhalten.",
+      "installed": "Installierte Plugins",
+      "none": "Noch keine Plugins installiert.",
+      "permissions": {
+        "menu": "Felder zum Circle Menu hinzufügen",
+        "settingsPage": "eine eigene Einstellungsseite anzeigen",
+        "programs": "installierte Programme auflisten und starten",
+        "profiles": "mit deinen Profilen arbeiten"
+      },
+      "errors": {
+        "missingFile": "Im Paket fehlt plugin.json, info.json oder main.js.",
+        "invalidFile": "Das Paket oder eine Datei darin ist zu groß.",
+        "notUtf8": "Eine Datei im Paket ist kein UTF-8-Text.",
+        "extraFile": "Das Paket enthält Dateien, die nicht erlaubt sind.",
+        "notZip": "Die Datei ist keine gültige ZIP-Datei.",
+        "invalidInfo": "Die Datei info.json ist fehlerhaft.",
+        "changed": "Die Datei wurde inzwischen geändert. Bitte wähle sie neu.",
+        "readFailed": "Die Dateien lassen sich nicht lesen.",
+        "invalidManifest": "Die Datei plugin.json ist fehlerhaft.",
+        "unknownPermission": "Das Plugin verlangt ein unbekanntes Recht.",
+        "writeFailed": "Das Plugin ließ sich nicht speichern.",
+        "removeFailed": "Das Plugin ließ sich nicht vollständig entfernen.",
+        "noContact": "In info.json fehlt ein Kontakt: E-Mail, Discord oder Webseite. Das Plugin wird nicht installiert.",
+        "oneFile": "Bitte nur eine Plugin-Datei auf einmal ablegen.",
+        "alreadyInstalled": "Achtung: Dieses Plugin ist in dieser Version schon installiert.",
+        "olderVersion": "Es ist schon eine neuere Version dieses Plugins installiert. Entferne sie zuerst, wenn du die ältere willst."
+      },
+      "info": "Info",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "drop": "Plugin-ZIP hierher ziehen oder",
+      "updated": "{{name}} wurde von Version {{from}} auf {{to}} aktualisiert.",
+      "confirmUpdate": "{{name}} auf Version {{version}} aktualisieren?",
+      "update": "Aktualisieren",
+      "previewAlt": "Beispielbild zu {{name}}",
+      "pageButton": "Einstellungen",
+      "foreignTitle": "Plugins von anderen Entwicklern:",
+      "foreign": "Sie stammen nicht von mir, ich prüfe sie nicht und distanziere mich von ihrem Inhalt. Für Schäden, Datenverlust oder andere Folgen durch fremde Plugins übernehme ich keine Haftung. Installiere nur Plugins aus Quellen, denen du vertraust."
+    },
+    "adminNote": "Fenster, die mit Administratorrechten laufen, erreicht das $t(appName) nicht. Das ist Absicht: Das Programm läuft ohne Adminrechte.",
+    "pages": {
+      "plugins": "Plugins",
+      "general": "Allgemein",
+      "programs": "Programme",
+      "favorites": "Favoriten",
+      "menu": "Menü",
+      "size": "Größe & Transparenz",
+      "theme": "Aussehen",
+      "profiles": "Profile",
+      "about": "Info"
+    },
+    "dev": {
+      "shortcutLegend": "Zweite Verknüpfung: Einstellungen",
+      "shortcutHint": "Legt eine zweite Verknüpfung auf den Desktop. Ein Doppelklick darauf öffnet das Einstellungsfenster, statt nur das $t(appName) zu starten. Läuft das Programm schon, öffnet sich das Fenster dort, ohne eine zweite Kopie zu starten.",
+      "shortcutOption": "Verknüpfung „$t(appName) Einstellungen“ auf dem Desktop",
+      "quitLegend": "Dritte Verknüpfung: Beenden",
+      "quitHint": "Legt eine Verknüpfung auf den Desktop. Ein Doppelklick darauf beendet das laufende Programm komplett, auch wenn das Tray-Symbol nicht erreichbar ist. Läuft das Programm nicht, passiert nichts.",
+      "quitOption": "Verknüpfung „$t(appName) Beenden“ auf dem Desktop",
+      "crashLegend": "Fehlerfenster",
+      "crashHint": "Löst absichtlich einen Fehler aus, damit du das Fehlerfenster mit dem Code ansehen kannst. Das Programm läuft danach normal weiter; der Fehler steht in der Datei crash.log.",
+      "crashButton": "Fehlerfenster testen",
+      "ringLegend": "Dritter Außenring",
+      "ringHint": "Zum Ausprobieren: Ist bei den Programmen ein Außenring offen, erscheint weiter außen ein dritter mit den installierten Webbrowsern. Braucht das Plugin „Own Apps“.",
+      "ringOption": "Dritten Außenring mit Beispiel-Apps zeigen"
+    },
+    "delete": {
+      "profile": "Profil „{{name}}“ löschen?",
+      "category": "Kategorie „{{name}}“ mit allen Profilen löschen?",
+      "hint": "Aus der Liste verschwindet es in jedem Fall. Willst du es auch vom Computer löschen? Wenn nicht, bleibt es in der Datei profiles-geloescht.json im Profilordner, und du kannst es von Hand zurückholen.",
+      "erase": "Auch vom Computer löschen",
+      "keep": "Nur aus der Liste, Sicherung behalten",
+      "cancel": "Abbrechen"
+    },
+    "tray": {
+      "legend": "Profil-Kategorien im Tray-Menü",
+      "menuHint": "Wie sollen die Kategorien im Rechtsklickmenü des Trays stehen? Sie erscheinen nur, wenn es mindestens zwei gibt.",
+      "submenu": "In einem Untermenü",
+      "flat": "Direkt im Menü untereinander",
+      "positionHint": "Wo sollen sie stehen?",
+      "top": "Oben, über Einstellungen und Beenden",
+      "bottom": "Unten, unter Einstellungen und Beenden",
+      "preview": "Vorschau des Tray-Menüs",
+      "sampleSubmenu": "Profil-Kategorie",
+      "sampleFirst": "Büro",
+      "sampleSecond": "Zuhause",
+      "sampleThird": "Alex",
+      "sampleFourth": "Bastian",
+      "sampleFifth": "Kalle",
+      "sampleSettings": "Einstellungen",
+      "sampleQuit": "Beenden"
+    },
+    "profiles": {
+      "moveButton": "Profile aus dem Standardordner hierher verschieben",
+      "moveExplain": "Im Standardordner des Programms liegen noch Profile. Sie werden zu denen im eigenen Ordner hinzugefügt, nichts wird überschrieben. Bei gleichem Namen bekommt das verschobene Profil den Zusatz „(verschoben)“. Erst wenn alles im neuen Ordner steht, werden sie aus dem Standardordner gelöscht.",
+      "theme": "Theme:",
+      "hotkey": {
+        "label": "Tastenkombination:",
+        "placeholder": "Hier drücken",
+        "suggest": "Vorschlag",
+        "remove": "Entfernen",
+        "taken": "Diese Kombination ist schon vergeben. Wähle eine andere."
+      },
+      "switch": {
+        "legend": "Beim Wechsel der Kategorie",
+        "hint": "Gilt für den Wechsel per „Benutzen“ und im Tray. Ungespeicherte Änderungen gehen sonst verloren.",
+        "discard": "Änderungen verwerfen",
+        "save": "Vorher automatisch ins aktive Profil speichern"
+      },
+      "hint": "Ein Profil sichert alle Einstellungen unter einem Namen: Auslöser, Programme, Reihenfolge, Größe, Aussehen. Profile stehen in Kategorien, zum Beispiel eine je Benutzer. Pro Kategorie gilt das Profil mit dem Sternchen, ohne eigene Wahl das zuletzt gespeicherte. Welche Kategorie benutzt wird, wählst du hier mit „Benutzen“ oder im Tray per Rechtsklick. Laden ersetzt die aktuellen Einstellungen.",
+      "layout": {
+        "legend": "Kategorien anzeigen",
+        "stacked": "Untereinander",
+        "side": "Nebeneinander",
+        "sample": "Profil {{number}}",
+        "explain": "Hier stellst du ein, wie deine Kategorien oben in der Karte „Profile“ angeordnet sind. Einen Unterschied siehst du ab zwei Kategorien."
+      },
+      "categories": {
+        "placeholder": "Name für eine neue Kategorie",
+        "add": "Kategorie anlegen",
+        "use": "Benutzen",
+        "inUse": "(in Benutzung)",
+        "remove": "Kategorie {{name}} löschen",
+        "star": "Mit Sternchen festlegen: Dieses Profil gilt für die Kategorie",
+        "unstar": "Sternchen wegnehmen: Es gilt wieder das zuletzt gespeicherte",
+        "automatic": "(zuletzt gespeichert)"
+      },
+      "where": "Wo die Profile gespeichert werden",
+      "inProgram": "Automatisch im Programmordner (AppData, Standard)",
+      "ownFolder": "In einem eigenen Ordner",
+      "path": "Speicherort:",
+      "useDefault": "Zurück zum Standard",
+      "choose": "Ordner wählen …",
+      "savedIn": "Gespeichert in: {{path}}",
+      "chooseTitle": "Ordner für die Profile wählen",
+      "moveHint": "Beim Wechsel bleiben schon gespeicherte Profile zunächst im alten Ordner. Mit dem Button unten verschiebst du sie in den neuen.",
+      "placeholder": "Name für ein neues Profil (leer lassen für Datum und Uhrzeit)",
+      "saveAuto": "Speichern",
+      "save": "Speichern",
+      "empty": "Noch keine Profile gespeichert.",
+      "current": "(zuletzt benutzt)",
+      "load": "Laden",
+      "overwrite": "Überschreiben",
+      "overwriteHint": "Ersetzt dieses Profil durch die aktuellen Einstellungen",
+      "delete": "Löschen",
+      "remove": "Profil {{name}} löschen",
+      "simpleHint": "Ein Profil sichert alle Einstellungen unter einem Namen: Auslöser, Programme, Reihenfolge, Größe, Aussehen. Laden ersetzt die aktuellen Einstellungen. Kategorien gibt es als Plugin.",
+      "adminWarning": "Achtung: Direkt auf C:\\ und in Windows-Ordnern wie „Programme“ kann das $t(appName) ohne Adminrechte nicht speichern."
+    },
+    "size": {
+      "hint": "Ziehe eine Ecke des Rahmens oder nutze die Regler. Das Circle Menu wächst von der Mitte aus und bleibt rund.",
+      "menu": "Größe des Circle Menus: {{percent}} %",
+      "samples": "Beispiele in Desktop-Größe",
+      "sampleFolder": "Ordner",
+      "sampleDocument": "Textdokument",
+      "label": "Größe der Schrift: {{percent}} %",
+      "opacity": "Deckkraft der Felder: {{percent}} % (weniger = durchsichtiger)",
+      "icon": "Größe der Symbole und Programm-Icons: {{percent}} %",
+      "followsLabel": "Die Felder wachsen mit der Schriftgröße mit",
+      "followsLabelHint": "Ist das an, vergrößert der Regler „Schriftgröße“ das ganze Circle Menu samt Feldern, statt nur die Schrift. So bleibt längerer Text im Feld.",
+      "contentOpacity": "Deckkraft von Symbolen und Texten: {{percent}} % (weniger = durchsichtiger)",
+      "reset": "Auf Standard zurücksetzen (Größe, Schrift und Transparenz)"
+    },
+    "where": {
+      "always": "Auf dem Desktop und im Datei-Explorer arbeitet das Circle Menu immer. In allen anderen Programmen, auch in Spielen, bleibt die Maus ganz normal, außer du wählst das Programm hier aus."
+    },
+    "programs": {
+      "title": "Programme",
+      "systemTab": "Windows-Programme",
+      "otherTab": "Weitere Programme",
+      "system": {
+        "notepad": "Editor (Textdokumente)",
+        "wordpad": "WordPad",
+        "paint": "Paint",
+        "terminal": "Windows-Terminal",
+        "stickyNotes": "Haftnotizen",
+        "snippingTool": "Snipping Tool",
+        "calculator": "Rechner",
+        "edge": "Microsoft Edge"
+      },
+      "example": {
+        "systemTitle": "Editor",
+        "otherTitle": "firefox.exe",
+        "systemAlt": "Beispiel: Ein Windows-Programm, der Editor, mit dem Circle Menu über dem Text",
+        "otherAlt": "Beispiel: Ein anderes Programm, firefox.exe, mit dem Circle Menu über dem Inhalt",
+        "system": "Windows-Programme sind die Programme, die mit Windows kommen, etwa Editor, Paint oder Rechner. Setzt du ein Häkchen, geht das Circle Menu in diesem Programm auf, zum Beispiel zum Kopieren und Einfügen von Text.",
+        "other": "Weitere Programme sind alles, was du selbst installiert hast, etwa Firefox. Du wählst sie über ihren Dateinamen (z. B. firefox.exe) aus. Nur dort, wo du ein Häkchen setzt, öffnet sich das Circle Menu."
+      },
+      "search": "Programm suchen oder Dateinamen eingeben",
+      "addTyped": "„{{name}}“ hinzufügen",
+      "hint": "Die Liste zeigt eingetragene und gerade geöffnete Programme. Fehlt eines, tippst du den Dateinamen ein, z. B. firefox.exe.",
+      "ownWindow": "Auch im eigenen Einstellungsfenster",
+      "ownWindowHint": "Zum Ausprobieren: Der Auslöser öffnet das Circle Menu auch über diesem Fenster. Gewählte Felder tun dort nichts."
+    },
+    "order": {
+      "hint": "So steht es im Circle Menu, im Uhrzeigersinn ab oben. Zieh ein Feld im Kreis an eine andere Stelle, oder schieb es in der Liste mit den Pfeilen. Gezeigt werden immer nur die Felder, die zur Stelle unter der Maus passen.",
+      "up": "{{name}} nach oben",
+      "down": "{{name}} nach unten",
+      "showSettings": "Feld „Einstellungen“ im Circle Menu zeigen",
+      "showMore": "Feld „Mehr …“ (originales Windows-Menü) im Circle Menu zeigen",
+      "showMoreWarning": "Achtung: Ohne dieses Feld und ohne zweiten Auslöser (Reiter „Allgemein“) kommst du nicht mehr an das originale Windows-Menü, wenn das Circle Menu etwas nicht kann.",
+      "showMoreOff": "Das originale Windows-Menü öffnest du jetzt nur noch mit dem zweiten Auslöser aus dem Reiter „Allgemein“.",
+      "views": {
+        "label": "Welche Ansicht einstellen",
+        "all": {
+          "title": "Ganzes Circle Menu",
+          "text": "Alle {{count}} Felder, die es je geben kann. Gezeigt wird in jeder Ansicht nur ein Teil davon."
+        },
+        "file": {
+          "title": "Datei oder Ordner",
+          "text": "Die Maus liegt auf einer Datei oder einem Ordner (Desktop, Explorer): {{count}} Felder."
+        },
+        "free": {
+          "title": "Freie Fläche",
+          "text": "Die Maus liegt auf freier Fläche (Desktop, Explorer): {{count}} Felder."
+        },
+        "program": {
+          "title": "Anderes Programm",
+          "text": "Die Maus liegt in einem Programm aus deiner Liste, etwa Editor oder Rechner: {{count}} Felder."
+        }
+      },
+      "dragHint": "Ein Feld anfassen und an eine andere Stelle im Kreis ziehen",
+      "reset": "Standardreihenfolge: alles zurücksetzen",
+      "show": "{{name}} im Circle Menu zeigen",
+      "count": "{{shown}} von {{total}} Feldern an",
+      "locked": "Nicht abwählbar: {{names}}. Sonst wäre das Circle Menu an einer Stelle leer. Schalte dort erst ein anderes Feld ein."
+    },
+    "theme": {
+      "legend": "Aussehen des Circle Menus",
+      "system": "Windows-Design folgen",
+      "systemHint": "Hell oder dunkel und die Akzentfarbe kommen von Windows.",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "ocean": "Ozean",
+      "forest": "Wald",
+      "sunset": "Sonnenuntergang",
+      "dracula": "Dracula",
+      "nord": "Nord",
+      "monokai": "Monokai",
+      "gruvbox": "Gruvbox"
+    },
+    "display": {
+      "legend": "Was ein Feld zeigt",
+      "both": "Symbol und Text",
+      "icons": "Nur Symbole",
+      "text": "Nur Text",
+      "hint": "Ein Feld ohne Symbol, etwa „Mehr …“, zeigt auch bei „Nur Symbole“ seinen Text."
+    },
+    "layout": {
+      "legend": "Lage von Symbol und Text im Feld",
+      "center": "Mittig im Feld",
+      "inner": "Näher zur Mitte"
+    },
+    "animation": {
+      "legend": "Auftritt des Circle Menus",
+      "replay": "Klicken, um den Auftritt noch einmal abzuspielen",
+      "sweep": "Schwenken (Felder drehen nacheinander ein)",
+      "pop": "Aufpoppen (alle Felder wachsen gleichzeitig)",
+      "fade": "Einblenden (nur weich erscheinen)",
+      "spin": "Wirbeln (Felder drehen von weit her ein)",
+      "zoom": "Heranzoomen (Felder schrumpfen von zu groß auf ihre Größe)",
+      "drop": "Fallen (Felder fallen von oben herein)",
+      "bounce": "Hüpfen (Felder wachsen zu groß und federn zurück)",
+      "wave": "Welle (Felder erscheinen langsam nacheinander)",
+      "none": "Aus (sofort da)",
+      "hint": "Ist in Windows „Animationen anzeigen“ ausgeschaltet, bleiben die Animationen des Circle Menus standardmäßig auch aus. Das Beispielbild rechts bewegt sich trotzdem, damit du die Wahl sehen kannst.",
+      "speed": "Tempo: {{percent}} % (mehr = schneller)",
+      "always": "Animationen auch zeigen, wenn Windows sie ausgeschaltet hat",
+      "exit": {
+        "label": "Abgang nach der Wahl eines Feldes",
+        "hint": "Wie das Circle Menu verschwindet, wenn du ein Feld gewählt hast. Die Aktion startet erst danach. Zum Ausprobieren gibt es oben „$t(appName) ausprobieren“.",
+        "none": "Aus (sofort weg)",
+        "fade": "Ausblenden",
+        "shrink": "Schrumpfen",
+        "spin": "Drehen und schrumpfen"
+      },
+      "calmWarning": "Achtung: Windows hat „Animationen anzeigen“ ausgeschaltet. Deshalb bleibt dein Circle Menu still, auch wenn das Beispielbild sich bewegt. Setze den Haken unten, damit die gewählte Animation auch im echten Kreis läuft.",
+      "ui": "Animationen in diesem Fenster (Karten, Sonne und Mond)",
+      "durationHint": "So lange braucht ein Feld, bis es da ist; weniger ist schneller. Der Abgang wird im gleichen Verhältnis schneller oder langsamer."
+    },
+    "dividers": {
+      "legend": "Trennstriche",
+      "label": "Zwischen den Feldern feine Lücken zeigen",
+      "hint": "So erkennst du jedes Feld klar vom nächsten. Ohne Trennstriche liegen die Felder flächig aneinander.",
+      "width": "Dicke des Trennstrichs: {{px}} Pixel",
+      "colorHint": "Welche Farbe soll der Trennstrich haben? Standard ist durchsichtig, du siehst dann, was hinter dem Circle Menu liegt.",
+      "color": {
+        "transparent": "Durchsichtig (Standard)",
+        "theme": "Farbe des gewählten Themes",
+        "custom": "Eigene Farbe",
+        "pick": "Eigene Farbe des Trennstrichs wählen"
+      }
+    },
+    "generalTabs": {
+      "trigger": "Auslöser",
+      "windows": "Windows-Menü",
+      "start": "Start & Beenden"
+    },
+    "profilesTabs": {
+      "profiles": "Profile",
+      "folder": "Speicherort",
+      "view": "Ansicht",
+      "switch": "Beim Wechsel",
+      "tray": "Tray-Menü"
+    },
+    "appearance": {
+      "tabs": {
+        "shape": "Symbol- und Textanzeige",
+        "ringText": "Text im Ring",
+        "dividers": "Trennstriche",
+        "animation": "Animation",
+        "theme": "Theme"
+      }
+    },
+    "favorites": {
+      "hint": "Die Mitte des Circle Menus zeigt dann ein Kachel-Raster. Ein Klick darauf öffnet deine Lieblingsprogramme; ein Klick auf ein Programm startet es.",
+      "enable": "Favoriten-Programme in der Mitte des Circle Menus anbieten",
+      "icons": "Echte Symbole der Programme im Circle Menu zeigen (sonst ein einheitliches Symbol)",
+      "tabs": {
+        "basics": "Zurück- und Schließen-Optionen",
+        "categories": "Kategorien",
+        "apps": "Programme"
+      },
+      "nav": {
+        "legend": "Zurück und Schließen",
+        "center": "Mitte = Zurück, „Schließen“ als Feld im Kreis",
+        "circle": "Mitte = Schließen, „Zurück“ als Feld im Kreis",
+        "centerCore": "Orange: Die Mitte geht zurück zum normalen Menü.",
+        "centerRing": "Grün: Dieses Feld schließt das Menü.",
+        "circleCore": "Orange: Die Mitte schließt das Menü.",
+        "circleRing": "Grün: Dieses Feld geht zurück zum normalen Menü.",
+        "sampleOne": "Editor",
+        "sampleTwo": "Browser",
+        "sampleThree": "Rechner"
+      },
+      "markDuplicates": "Programme, die mehrfach vorkommen, mit „×Anzahl“ kennzeichnen",
+      "categoriesEnable": "Favoriten in eigenen Kategorien ordnen (innerer Kreis = Kategorien)",
+      "categories": {
+        "legend": "Kategorien",
+        "explain": "Mit Kategorien ordnest du deine Favoriten in Gruppen, zum Beispiel „Büro“ oder „Spiele“. Das Circle Menu zeigt dann innen deine Kategorien. Ein Klick auf eine Kategorie öffnet außen deren Programme. Ohne Kategorien zeigt es alle Favoriten in einem einzigen Kreis. Ein Programm darf in mehreren Kategorien liegen.",
+        "hint": "Programme ohne Kategorie stehen immer im äußeren Kreis. Öffnest du eine Kategorie, zeigt der äußere Kreis deren Programme.",
+        "colorHint": "Jede Kategorie kann eine eigene Farbe bekommen. Sie färbt das Feld der Kategorie und ihren Außenring. Farben, die du schon benutzt hast, bleiben als Kreise zum erneuten Wählen gespeichert.",
+        "color": "Farbe für „{{name}}“",
+        "used": "Schon benutzte Farben",
+        "useChosen": "Gewählte Farbe",
+        "useColor": "Farbe {{color}} verwenden",
+        "defaultColor": "Standardfarbe",
+        "rename": "Umbenennen",
+        "renameLabel": "Neuer Name für „{{name}}“",
+        "renameSave": "Übernehmen",
+        "renameCancel": "Abbrechen",
+        "placeholder": "Name der neuen Kategorie",
+        "add": "Anlegen",
+        "remove": "Löschen",
+        "confirmTitle": "Kategorie „{{name}}“ wirklich löschen?",
+        "confirmText": "Die Programme bleiben in deinen Favoriten. Liegen sie sonst in keiner Kategorie, stehen sie danach im äußeren Standardkreis.",
+        "confirm": "Ja, löschen",
+        "rejected": "Der Name ist leer, zu lang (höchstens 30 Zeichen) oder schon vergeben."
+      },
+      "apps": {
+        "legend": "Schritt 1: Programme aus dem Startmenü",
+        "legendSingle": "Programme aus dem Startmenü",
+        "pickSingle": "Klicke bei einem Programm auf „Hinzufügen“, und es steht im Circle Menu. „Entfernen“ nimmt es wieder heraus. Mit Kategorien (Untermenü „Kategorien“) kannst du die Programme in Kreise ordnen.",
+        "remove": "Entfernen",
+        "pickDrag": "Ziehe ein Programm in einen Kasten unten, oder klicke auf „Hinzufügen“. Ziehst du einen Eintrag aus einem Kasten hierher, wird er entfernt.",
+        "search": "Programm suchen",
+        "add": "Hinzufügen",
+        "chosen": "Ausgewählt"
+      },
+      "boxes": {
+        "legend": "Schritt 2: Kreise des Circle Menus",
+        "hint": "Jeder Kasten ist ein Kreis. Der erste ist der äußere Standardkreis, die anderen sind deine Kategorien. Ein Programm darf in mehreren Kästen stehen.",
+        "hintSingle": "Das sind die Programme in deinem Circle Menu. Mit den Kategorien (oben einschalten) bekommst du mehrere Kästen.",
+        "root": "Äußerer Standardkreis",
+        "rootHint": "Steht immer außen, bis du eine Kategorie öffnest.",
+        "single": "Deine Favoriten",
+        "moveUp": "{{name}} nach vorn schieben",
+        "moveDown": "{{name}} nach hinten schieben",
+        "showText": "Text",
+        "removeFrom": "{{name}} aus „{{box}}“ entfernen",
+        "dropHere": "Hierher ziehen"
+      },
+      "cards": {
+        "center": "Apps in der Kreismitte"
+      },
+      "ownIconSize": "Eigene Symbolgröße für die Programme (sonst wie unter „Aussehen“)",
+      "iconPreview": "Vorschau: Symbolgröße {{percent}} %",
+      "ringText": {
+        "hint": "Gilt nur für den zweiten Ring mit deinen Programmen. Den ersten Ring stellst du unter „Aussehen“ ein.",
+        "appearance": "Wieder wie unter „Aussehen“",
+        "needsCategories": "Erst möglich, wenn Kategorien eingeschaltet sind."
+      }
+    },
+    "quit": "Programm beenden",
+    "areas": "Bereiche",
+    "on": "Ein",
+    "off": "Aus",
+    "status": {
+      "profile": "Profil „{{name}}“ · läuft",
+      "running": "läuft"
+    },
+    "search": {
+      "placeholder": "Einstellung suchen",
+      "heading": "Suche: „{{query}}“",
+      "nothing": "Nichts gefunden."
+    },
+    "cards": {
+      "trigger": {
+        "hint": "So öffnet sich das $t(appName)."
+      },
+      "windows": {
+        "title": "Original-Windows-Menü",
+        "hint": "Zweiter Auslöser für das normale Kontextmenü, falls das Circle Menu etwas nicht kann."
+      },
+      "always": {
+        "title": "Immer aktiv"
+      },
+      "system": {
+        "hint": "Programme, die mit Windows kommen. Mit Schalter „Ein“ geht das Circle Menu dort auf."
+      },
+      "other": {
+        "hint": "Installierte Programme, die du selbst hinzufügst."
+      },
+      "special": {
+        "title": "Besondere Felder"
+      },
+      "order": {
+        "title": "Reihenfolge und Ansichten"
+      },
+      "theme": {
+        "title": "Theme des Circle Menus",
+        "hint": "Gilt nur für das Circle Menu. Das Aussehen dieses Fensters wählst du oben links unter dem Logo."
+      },
+      "install": {
+        "title": "Plugin installieren"
+      },
+      "author": {
+        "title": "Autor"
+      },
+      "info": {
+        "title": "Über das $t(appName)"
+      }
+    },
+    "sizes": {
+      "menu": "Größe des Circle Menus",
+      "label": "Schriftgröße",
+      "icon": "Symbolgröße",
+      "opacity": "Deckkraft der Felder",
+      "contentOpacity": "Deckkraft von Symbol und Text",
+      "speed": "Dauer",
+      "width": "Dicke des Trennstrichs"
+    },
+    "choice": {
+      "middleButton": {
+        "title": "Mittlere Maustaste",
+        "note": "Klick auf das Mausrad."
+      },
+      "rightHold": {
+        "title": "Rechte Maustaste halten",
+        "note": "Kurzer Klick bleibt das Windows-Menü."
+      },
+      "rightClick": {
+        "title": "Rechtsklick ersetzen",
+        "note": "Das Windows-Menü ist gesperrt, solange das Programm läuft."
+      },
+      "xButton1": {
+        "title": "Seitentaste „Zurück“",
+        "note": "Daumentaste hinten an der Maus."
+      },
+      "xButton2": {
+        "title": "Seitentaste „Vor“",
+        "note": "Daumentaste vorn an der Maus."
+      },
+      "hotkey": {
+        "title": "Tastenkombination",
+        "note": "Frei wählbar, z. B. Strg + A."
+      },
+      "hotkeyMouse": {
+        "title": "Taste + Maustaste",
+        "note": "Z. B. Strg + mittlere Maustaste."
+      },
+      "none": {
+        "title": "Kein zweiter Auslöser",
+        "note": "Windows-Menü nur über „Mehr …“."
+      }
+    },
+    "uiTheme": {
+      "label": "Aussehen dieses Fensters",
+      "auto": "Auto",
+      "autoHint": "Wie Windows",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "language": {
+      "title": "Sprache",
+      "hint": "Sprache dieses Fensters und des Circle Menus.",
+      "more": "Weitere Sprachen folgen.",
+      "auto": {
+        "title": "Automatisch",
+        "note": "Wie in Windows eingestellt."
+      },
+      "de": {
+        "title": "Deutsch",
+        "note": "Alle Texte auf Deutsch."
+      },
+      "en": {
+        "title": "English",
+        "note": "All texts in English."
+      }
+    },
+    "reset": {
+      "title": "Zurücksetzen",
+      "hint": "Alles wieder wie nach der Installation. Deine Profile bleiben erhalten.",
+      "button": "Auf Werkseinstellungen zurücksetzen",
+      "question": "Alle Einstellungen gehen auf den Anfangsstand zurück. Profile, installierte Plugins, Autostart und Desktop-Verknüpfung bleiben, wie sie sind."
+    },
+    "sections": {
+      "title": "Karten in diesem Fenster",
+      "hint": "Die aufklappbaren Bereiche auf allen Seiten.",
+      "multiple": "Mehrere Karten gleichzeitig offen lassen (sonst ist immer nur eine offen)"
+    }
+  },
+  "desktop": {
+    "menu": {
+      "close": "Menü schließen",
+      "back": "Zurück",
+      "new": "Neu",
+      "newFolder": "Ordner",
+      "newText": "Text-\nDokument",
+      "paste": "Einfügen",
+      "open": "Öffnen",
+      "rename": "Umbenennen",
+      "copy": "Kopieren",
+      "cut": "Ausschneiden",
+      "delete": "Papierkorb",
+      "label": "Kontextmenü",
+      "properties": "Eigenschaften",
+      "more": "Mehr …",
+      "undo": "Rückgängig",
+      "refresh": "Aktualisieren",
+      "settings": "Einstellungen",
+      "apps": "Programme",
+      "showApps": "Programme zeigen",
+      "standard": "Standard",
+      "showActions": "Funktionen zeigen",
+      "category": {
+        "system": "System",
+        "attack": "Angriff",
+        "defence": "Verteidigung",
+        "recon": "Aufklärung"
+      },
+      "redo": "Wiederholen",
+      "examples": "Beispiel-Apps"
+    }
+  },
+  "brand": {
+    "by": "von"
+  }
+}

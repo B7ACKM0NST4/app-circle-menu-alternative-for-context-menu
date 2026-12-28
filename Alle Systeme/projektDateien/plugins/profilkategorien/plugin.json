@@ -1,0 +1,19 @@
+{
+  "id": "mt-profilkategorien",
+  "name": "Profil-Kategorien",
+  "version": "1.10.2",
+  "description": "Profile in Kategorien: Tastenkombinationen, Wechsel im Tray-Menü und Ansicht.",
+  "details": "Ordne deine gespeicherten Einstellungen in Kategorien, z. B. Arbeit und Spielen.\n• Jede Kategorie hat ihre eigenen Profile.\n• Wechsle per Tastenkombination oder per Rechtsklick auf das Symbol neben der Uhr.\n• Mit dem Sternchen legst du fest, welches Profil beim Wechsel geladen wird.\nOhne dieses Plugin bleibt unter „Profile“ eine einfache Liste.\n\nProbleme, Bugs und Wünsche bitte im Discord melden.",
+  "permissions": ["settingsPage", "profiles"],
+  "place": "profiles",
+  "icon": "group",
+  "names": {
+    "en": "Profile Categories"
+  },
+  "descriptions": {
+    "en": "Profiles in categories: hotkeys, switching in the tray menu and layout."
+  },
+  "detailTexts": {
+    "en": "Sort your saved settings into categories, e.g. Work and Gaming.\n• Every category has its own profiles.\n• Switch with a hotkey or by right-clicking the icon next to the clock.\n• The star marks the profile that is loaded when switching.\nWithout this plugin, “Profiles” stays a simple list.\n\nPlease report problems, bugs and wishes on Discord."
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "appName": "Circle Menu",
+  "about": {
+    "tabs": {
+      "info": "Info",
+      "dev": "Dev"
+    },
+    "intro": "A Circle Menu instead of the context menu for Windows 11. Tauri 2, React, Rust.",
+    "discord": "Discord server",
+    "profile": "GitHub profile",
+    "project": "GitHub project",
+    "version": "Version",
+    "missing": "coming later",
+    "author": "Developer",
+    "report": "Please report problems, bugs and wishes on Discord.",
+    "logo": "Logo of {{name}}",
+    "developer": "Developer of Circle Menu",
+    "ask": "Questions, problems or feature requests?",
+    "askDiscord": "Best ask me on Discord.",
+    "toDiscord": "Open Discord",
+    "website": "Website",
+    "safe": "Runs without admin rights · the keyboard is never recorded."
+  },
+  "shortcut": {
+    "title": "Create a desktop shortcut?",
+    "text": "A shortcut on the desktop starts $t(appName) any time with a double-click. You can change this later under “General”.",
+    "yes": "Yes, create it",
+    "no": "No, thanks",
+    "failed": "The shortcut could not be created.",
+    "option": "Shortcut on the desktop",
+    "previewTitle": "This is what the shortcut looks like",
+    "previewHint": "The same logo as top left, also in the taskbar and the Start menu."
+  },
+  "settings": {
+    "title": "$t(appName) – Settings",
+    "trigger": {
+      "legend": "How the Circle Menu opens",
+      "middleButton": "Middle mouse button",
+      "rightHold": "Hold right mouse button (a short click stays the Windows menu)",
+      "rightClick": "Replace right click (the Windows menu is blocked while the program runs)",
+      "xButton1": "Mouse side button “Back”",
+      "xButton2": "Mouse side button “Forward”",
+      "hotkey": "Key combination",
+      "hotkeyMouse": "Key combination and mouse buttons"
+    },
+    "preview": {
+      "none": "No second trigger",
+      "middleButton": "Middle mouse button (press the wheel)",
+      "rightHold": "Hold the right mouse button",
+      "rightClick": "Click the right mouse button once",
+      "xButton1": "Mouse side button “Back”",
+      "xButton2": "Mouse side button “Forward”",
+      "hotkey": "Key combination, for example Ctrl and a key",
+      "hotkeyMouse": "Modifier key plus mouse button, for example Ctrl and the middle mouse button",
+      "profile": {
+        "stacked": "Categories one below the other",
+        "side": "Categories side by side"
+      },
+      "label": "Preview",
+      "text": "This is what your $t(appName) looks like now. Every change below applies at once.",
+      "title": "Theme “{{theme}}” · {{percent}} %"
+    },
+    "native": {
+      "legend": "Also open the original Windows menu",
+      "hint": "This second trigger opens the normal Windows context menu, even when the Circle Menu replaces the right click. The Circle Menu’s own trigger is disabled here.",
+      "none": "No second trigger",
+      "middleButton": "Middle mouse button",
+      "xButton1": "Mouse side button “Back”",
+      "xButton2": "Mouse side button “Forward”",
+      "hotkey": "Key combination (keys only)",
+      "hotkeyMouse": "Modifier key plus mouse button (for example Ctrl + middle mouse button)"
+    },
+    "textAll": {
+      "legend": "Show text for all programs",
+      "on": "Show text for all",
+      "off": "Hide text for all",
+      "hint": "Switches the text on or off for all programs at once. Afterwards you can switch single programs again in step 2 with the “Text” checkbox."
+    },
+    "ringText": {
+      "legend": "Text in the ring",
+      "preview": "Example: three fields with the chosen text position",
+      "sizeLegend": "Font size",
+      "sizeFixed": "Fixed font size",
+      "sizeFit": "Font size fits the slot (long names get smaller)",
+      "size": "Font size: {{px}} px",
+      "arc": "Outside: arc outside the ring",
+      "buttonOuter": "In the slot, outer: arc along the slot’s outer edge",
+      "buttonInner": "In the slot, inner: arc along the slot’s inner edge",
+      "inside": "In the slot, straight below the icon",
+      "hint": "Applies to all fields with an icon. With the text outside, the outer ring moves further out so the text fits in between. With “Icons only” there is no text.",
+      "ownColor": "Own text colour",
+      "pickColor": "Choose text colour",
+      "outline": "Outline around the text (for curved text)"
+    },
+    "tryPie": {
+      "button": "Try $t(appName)",
+      "hint": "Opens the real Circle Menu in the middle of this window with your current settings. Slots you choose do nothing. Esc or a click outside closes it."
+    },
+    "mouseCombination": {
+      "modifiers": "Modifier keys to hold",
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "win": "Win",
+      "button": "Mouse button",
+      "needModifier": "Choose at least one modifier key, otherwise every ordinary click would be the trigger. Until then the second trigger stays off."
+    },
+    "holdMs": "Hold time in milliseconds",
+    "suggestions": {
+      "legend": "Suggestions to click",
+      "standard": "The default combination.",
+      "shiftSpace": "Easy to reach with one hand.",
+      "altQ": "Short, left hand only.",
+      "winSpace": "Two keys right next to each other."
+    },
+    "keyboardOnly": "On KDE with Wayland, a right-click on the desktop or a key combination opens the Circle Menu. Programs may not intercept mouse buttons in other windows, so right-click in Dolphin and other programs still shows the normal menu. The circle opens in the Dolphin file manager and in the programs you select. Other programs can no longer use the combination themselves.",
+    "desktopRightClick": {
+      "option": "Right-click on the desktop",
+      "hint": "On by default, in addition to the key combination. The normal KDE menu is then under “More …”."
+    },
+    "hotkey": "Key combination (click the field and press it)",
+    "hotkeyMouse": "Mouse button in the combination",
+    "hotkeyMouseNone": "None, use a key (field above)",
+    "hotkeyHintKeys": "Modifier keys are <mod>Ctrl</mod>, <mod>Alt</mod>, <mod>Shift</mod> and <mod>Win</mod>. At least one of them is required, plus a letter, digit, F1–F12 or Space.",
+    "hotkeyHint": "Modifier keys are <mod>Ctrl</mod>, <mod>Alt</mod>, <mod>Shift</mod> and <mod>Win</mod>. At least one of them is required, plus a letter, digit, F1–F12, Space or a mouse button. For a mouse button, choose it in the list below.",
+    "autostart": "Start with Windows",
+    "gameWarning": "Warning about computer games: enabling $t(appName) in a computer game can be dangerous. Anti-cheat systems might treat the program as a cheat and ban your game account. Enabling it for computer games is not recommended. You use it at your own risk. No liability is accepted for bans, losses or other damage caused by using it in a computer game.",
+    "plugins": {
+      "hint": "Plugins extend $t(appName). Only install plugins you trust. A plugin is a ZIP file with plugin.json, info.json and main.js.",
+      "author": {
+        "name": "Name",
+        "email": "Email",
+        "discord": "Discord",
+        "github": "GitHub",
+        "website": "Website"
+      },
+      "isolated": "Plugins run isolated and may only do what you allow when installing.",
+      "blocked": "The plugin was stopped because it tried to leave its frame.",
+      "choose": "Choose plugin ZIP",
+      "chooseTitle": "Choose the plugin ZIP file",
+      "confirm": "Install {{name}}?",
+      "wants": "This plugin wants to:",
+      "install": "Install",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "removeTitle": "Really remove {{name}}?",
+      "removeText": "The plugin and its page will disappear. Its saved data is kept.",
+      "installed": "Installed plugins",
+      "none": "No plugins installed yet.",
+      "permissions": {
+        "menu": "add slots to the Circle Menu",
+        "settingsPage": "show its own settings page",
+        "programs": "list and start installed programs",
+        "profiles": "work with your profiles"
+      },
+      "errors": {
+        "missingFile": "The package lacks plugin.json, info.json or main.js.",
+        "invalidFile": "The package or a file in it is too large.",
+        "notUtf8": "A file in the package is not UTF-8 text.",
+        "extraFile": "The package contains files that are not allowed.",
+        "notZip": "The file is not a valid ZIP file.",
+        "invalidInfo": "The file info.json is faulty.",
+        "changed": "The file has changed in the meantime. Please choose it again.",
+        "readFailed": "The files cannot be read.",
+        "invalidManifest": "The file plugin.json is faulty.",
+        "unknownPermission": "The plugin asks for an unknown permission.",
+        "writeFailed": "The plugin could not be saved.",
+        "removeFailed": "The plugin could not be removed completely.",
+        "noContact": "info.json lacks a contact: email, Discord or website. The plugin is not installed.",
+        "oneFile": "Please drop only one plugin file at a time.",
+        "alreadyInstalled": "Warning: This plugin is already installed in this version.",
+        "olderVersion": "A newer version of this plugin is already installed. Remove it first if you want the older one."
+      },
+      "info": "Info",
+      "copy": "Copy",
+      "copied": "Copied",
+      "drop": "Drag a plugin ZIP here or",
+      "updated": "{{name}} was updated from version {{from}} to {{to}}.",
+      "confirmUpdate": "Update {{name}} to version {{version}}?",
+      "update": "Update",
+      "previewAlt": "Example picture for {{name}}",
+      "pageButton": "Settings",
+      "foreignTitle": "Plugins from other developers:",
+      "foreign": "They are not made by me, I do not check them and I distance myself from their content. I accept no liability for damage, data loss or other consequences caused by third-party plugins. Only install plugins from sources you trust."
+    },
+    "adminNote": "$t(appName) cannot reach windows running with administrator rights. This is intended: the program runs without admin rights.",
+    "pages": {
+      "plugins": "Plugins",
+      "general": "General",
+      "programs": "Programs",
+      "favorites": "Favorites",
+      "menu": "Menu",
+      "size": "Size & transparency",
+      "theme": "Appearance",
+      "profiles": "Profiles",
+      "about": "Info"
+    },
+    "dev": {
+      "shortcutLegend": "Second shortcut: Settings",
+      "shortcutHint": "Puts a second shortcut on the desktop. Double-clicking it opens the settings window instead of just starting $t(appName). If the program is already running, the window opens there without starting a second copy.",
+      "quitLegend": "Third shortcut: Quit",
+      "quitHint": "Puts a shortcut on the desktop. Double-clicking it closes the running program completely, even if the tray icon is out of reach. If the program is not running, nothing happens.",
+      "quitOption": "“$t(appName) Quit” shortcut on the desktop",
+      "shortcutOption": "“$t(appName) Settings” shortcut on the desktop",
+      "crashLegend": "Error window",
+      "crashHint": "Deliberately triggers an error so you can see the error window with its code. The program keeps running; the error is written to crash.log.",
+      "crashButton": "Test the error window",
+      "ringLegend": "Third outer ring",
+      "ringHint": "For trying out: when an outer ring is open among the programs, a third one with the installed web browsers appears further out. Needs the “Own Apps” plugin.",
+      "ringOption": "Show the third outer ring with example apps"
+    },
+    "delete": {
+      "profile": "Delete profile “{{name}}”?",
+      "category": "Delete category “{{name}}” with all its profiles?",
+      "hint": "It disappears from the list either way. Do you also want to delete it from the computer? If not, it stays in the file profiles-geloescht.json in the profiles folder, and you can restore it by hand.",
+      "erase": "Also delete from the computer",
+      "keep": "Only from the list, keep a backup",
+      "cancel": "Cancel"
+    },
+    "tray": {
+      "legend": "Profile categories in the tray menu",
+      "menuHint": "How should the categories appear in the tray's right-click menu? They only show up when there are at least two.",
+      "submenu": "In a submenu",
+      "flat": "Directly in the menu, one below the other",
+      "positionHint": "Where should they be?",
+      "top": "At the top, above Settings and Quit",
+      "bottom": "At the bottom, below Settings and Quit",
+      "preview": "Preview of the tray menu",
+      "sampleSubmenu": "Profile category",
+      "sampleFirst": "Office",
+      "sampleSecond": "Home",
+      "sampleThird": "Alex",
+      "sampleFourth": "Bastian",
+      "sampleFifth": "Kalle",
+      "sampleSettings": "Settings",
+      "sampleQuit": "Quit"
+    },
+    "profiles": {
+      "moveButton": "Move profiles from the default folder to here",
+      "moveExplain": "Profiles are still in the program's default folder. They are added to those in your own folder; nothing is overwritten. If a name is taken, the moved profile gets “(moved)” added. Only once everything is in the new folder are they deleted from the default folder.",
+      "theme": "Theme:",
+      "hotkey": {
+        "label": "Shortcut:",
+        "placeholder": "Press here",
+        "suggest": "Suggestion",
+        "remove": "Remove",
+        "taken": "This combination is already taken. Choose another."
+      },
+      "switch": {
+        "legend": "When switching category",
+        "hint": "Applies to switching with “Use” and in the tray. Unsaved changes are otherwise lost.",
+        "discard": "Discard changes",
+        "save": "Save to the active profile first"
+      },
+      "hint": "A profile saves all settings under one name: trigger, programs, order, size, appearance. Profiles sit in categories, for example one per user. Each category uses its starred profile, or the most recently saved one if you pick none. Choose the category here with “Use” or in the tray with a right-click. Loading replaces the current settings.",
+      "layout": {
+        "legend": "Show categories",
+        "stacked": "One below the other",
+        "side": "Side by side",
+        "sample": "Profile {{number}}",
+        "explain": "Sets how your categories are arranged in the “Profiles” card above. You see a difference from two categories on."
+      },
+      "categories": {
+        "placeholder": "Name for a new category",
+        "add": "Add category",
+        "use": "Use",
+        "inUse": "(in use)",
+        "remove": "Delete category {{name}}",
+        "star": "Star this profile: it is used for the category",
+        "unstar": "Remove the star: the most recently saved profile is used again",
+        "automatic": "(most recently saved)"
+      },
+      "where": "Where profiles are stored",
+      "inProgram": "Automatically in the program folder (AppData, default)",
+      "ownFolder": "In a folder of my choice",
+      "path": "Location:",
+      "useDefault": "Back to default",
+      "choose": "Choose folder …",
+      "savedIn": "Saved in: {{path}}",
+      "chooseTitle": "Choose a folder for the profiles",
+      "moveHint": "When you switch, profiles already saved first stay in the old folder. Use the button below to move them to the new one.",
+      "placeholder": "Name for a new profile (leave empty for date and time)",
+      "saveAuto": "Save",
+      "save": "Save",
+      "empty": "No profiles saved yet.",
+      "current": "(last used)",
+      "load": "Load",
+      "overwrite": "Overwrite",
+      "overwriteHint": "Replaces this profile with the current settings",
+      "delete": "Delete",
+      "remove": "Delete profile {{name}}",
+      "simpleHint": "A profile saves all settings under one name: trigger, programs, order, size, appearance. Loading replaces the current settings. Categories are available as a plugin.",
+      "adminWarning": "Note: Without administrator rights $t(appName) cannot save directly on C:\\ or in Windows folders such as “Program Files”."
+    },
+    "size": {
+      "hint": "Drag a corner of the frame or use the sliders. The Circle Menu grows from its centre and stays round.",
+      "menu": "Circle Menu size: {{percent}} %",
+      "samples": "Examples at desktop size",
+      "sampleFolder": "Folder",
+      "sampleDocument": "Text document",
+      "label": "Text size: {{percent}} %",
+      "opacity": "Slot opacity: {{percent}} % (lower = more see-through)",
+      "icon": "Size of icons and program icons: {{percent}} %",
+      "followsLabel": "Slots grow along with the font size",
+      "followsLabelHint": "When on, the “Font size” slider enlarges the whole Circle Menu including its slots, not only the text. Longer text then stays inside the slot.",
+      "contentOpacity": "Opacity of icons and text: {{percent}} % (lower = more see-through)",
+      "reset": "Reset to default (size, text and transparency)"
+    },
+    "where": {
+      "always": "The Circle Menu always works on the desktop and in File Explorer. In every other program, including games, the mouse stays completely normal unless you select the program here."
+    },
+    "programs": {
+      "title": "Programs",
+      "systemTab": "Windows programs",
+      "otherTab": "More programs",
+      "system": {
+        "notepad": "Notepad (text documents)",
+        "wordpad": "WordPad",
+        "paint": "Paint",
+        "terminal": "Windows Terminal",
+        "stickyNotes": "Sticky Notes",
+        "snippingTool": "Snipping Tool",
+        "calculator": "Calculator",
+        "edge": "Microsoft Edge"
+      },
+      "example": {
+        "systemTitle": "Notepad",
+        "otherTitle": "firefox.exe",
+        "systemAlt": "Example: a Windows program, Notepad, with the Circle Menu over the text",
+        "otherAlt": "Example: another program, firefox.exe, with the Circle Menu over the content",
+        "system": "Windows programs are the ones that come with Windows, such as Notepad, Paint or Calculator. Tick one and the Circle Menu opens in that program, for example to copy and paste text.",
+        "other": "Other programs are everything you installed yourself, such as Firefox. You pick them by their file name (e.g. firefox.exe). The Circle Menu only opens where you tick a box."
+      },
+      "search": "Search a program or type its file name",
+      "addTyped": "Add “{{name}}”",
+      "hint": "The list shows registered and currently open programs. If one is missing, type its file name, e.g. firefox.exe.",
+      "ownWindow": "Also in this settings window",
+      "ownWindowHint": "For trying it out: the trigger also opens the Circle Menu over this window. Chosen slots do nothing there."
+    },
+    "order": {
+      "hint": "This is the order in the Circle Menu, clockwise from the top. Drag a slot to another place in the circle, or move it in the list with the arrows. Only the slots that fit the spot under the mouse are shown.",
+      "up": "Move {{name}} up",
+      "down": "Move {{name}} down",
+      "showSettings": "Show a “Settings” slot in the Circle Menu",
+      "showMore": "Show the “More …” slot (original Windows menu) in the Circle Menu",
+      "showMoreWarning": "Careful: without this slot and without a second trigger (tab “General”) you can no longer reach the original Windows menu when the Circle Menu can’t do something.",
+      "showMoreOff": "You now open the original Windows menu only with the second trigger from the tab “General”.",
+      "views": {
+        "label": "Which view to set up",
+        "all": {
+          "title": "Whole Circle Menu",
+          "text": "All {{count}} slots that can ever appear. Each view shows only part of them."
+        },
+        "file": {
+          "title": "File or folder",
+          "text": "The mouse is over a file or folder (desktop, Explorer): {{count}} slots."
+        },
+        "free": {
+          "title": "Empty area",
+          "text": "The mouse is over empty space (desktop, Explorer): {{count}} slots."
+        },
+        "program": {
+          "title": "Other program",
+          "text": "The mouse is in a program from your list, such as Notepad or Calculator: {{count}} slots."
+        }
+      },
+      "dragHint": "Grab a slot and drag it to another place in the circle",
+      "reset": "Default order: reset everything",
+      "show": "Show {{name}} in the Circle Menu",
+      "count": "{{shown}} of {{total}} slots on",
+      "locked": "Cannot be switched off: {{names}}. Otherwise the Circle Menu would be empty in one place. Switch on another slot there first."
+    },
+    "theme": {
+      "legend": "Look of the Circle Menu",
+      "system": "Follow the Windows theme",
+      "systemHint": "Light or dark and the accent colour come from Windows.",
+      "light": "Light",
+      "dark": "Dark",
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "sunset": "Sunset",
+      "dracula": "Dracula",
+      "nord": "Nord",
+      "monokai": "Monokai",
+      "gruvbox": "Gruvbox"
+    },
+    "display": {
+      "legend": "What a slot shows",
+      "both": "Icon and text",
+      "icons": "Icons only",
+      "text": "Text only",
+      "hint": "A slot without an icon, such as “More …”, still shows its text with “Icons only”."
+    },
+    "layout": {
+      "legend": "Position of icon and text in a slot",
+      "center": "Centred in the slot",
+      "inner": "Closer to the centre"
+    },
+    "animation": {
+      "legend": "How the Circle Menu appears",
+      "replay": "Click to play the appearance again",
+      "sweep": "Sweep (slots swing in one after another)",
+      "pop": "Pop (all slots grow at once)",
+      "fade": "Fade (just appears softly)",
+      "spin": "Spin (slots whirl in from afar)",
+      "zoom": "Zoom (slots shrink from too big to size)",
+      "drop": "Drop (slots fall in from above)",
+      "bounce": "Bounce (slots overshoot and spring back)",
+      "wave": "Wave (slots appear slowly one after another)",
+      "none": "Off (instantly there)",
+      "hint": "If Windows has “Show animations” turned off, the Circle Menu’s animations are off by default too. The example on the right still moves so you can see your choice.",
+      "speed": "Speed: {{percent}} % (higher = faster)",
+      "always": "Show animations even if Windows has them turned off",
+      "exit": {
+        "label": "Exit after choosing a slot",
+        "hint": "How the Circle Menu disappears once you have chosen a slot. The action starts afterwards. Use “Try $t(appName)” at the top to see it.",
+        "none": "Off (gone at once)",
+        "fade": "Fade out",
+        "shrink": "Shrink",
+        "spin": "Spin and shrink"
+      },
+      "calmWarning": "Careful: Windows has “Show animations” turned off. That is why your Circle Menu stays still even though the example moves. Tick the box below so the chosen animation also runs in the real circle.",
+      "ui": "Animations in this window (cards, sun and moon)",
+      "durationHint": "How long one field takes to appear; less is faster. The closing animation speeds up or slows down to match."
+    },
+    "dividers": {
+      "legend": "Dividers",
+      "label": "Show fine gaps between the slots",
+      "hint": "This makes every slot clearly separate from the next. Without dividers the slots touch each other.",
+      "width": "Divider thickness: {{px}} pixels",
+      "colorHint": "Which color should the divider have? The default is transparent, so you see what lies behind the Circle Menu.",
+      "color": {
+        "transparent": "Transparent (default)",
+        "theme": "Color of the chosen theme",
+        "custom": "Own color",
+        "pick": "Pick the divider's own color"
+      }
+    },
+    "generalTabs": {
+      "trigger": "Trigger",
+      "windows": "Windows menu",
+      "start": "Start & quit"
+    },
+    "profilesTabs": {
+      "profiles": "Profiles",
+      "folder": "Location",
+      "view": "View",
+      "switch": "When switching",
+      "tray": "Tray menu"
+    },
+    "appearance": {
+      "tabs": {
+        "shape": "Icon and text display",
+        "ringText": "Text in the ring",
+        "dividers": "Dividers",
+        "animation": "Animation",
+        "theme": "Theme"
+      }
+    },
+    "favorites": {
+      "hint": "The center of the Circle Menu then shows a grid of tiles. Click it to open your favorite programs; click a program to start it.",
+      "enable": "Offer favorite programs in the center of the Circle Menu",
+      "icons": "Show the programs’ real icons in the Circle Menu (otherwise one common icon)",
+      "tabs": {
+        "basics": "Back and close options",
+        "categories": "Categories",
+        "apps": "Programs"
+      },
+      "nav": {
+        "legend": "Back and Close",
+        "center": "Center = Back, “Close” as a slot in the circle",
+        "circle": "Center = Close, “Back” as a slot in the circle",
+        "centerCore": "Orange: The center goes back to the normal menu.",
+        "centerRing": "Green: This slot closes the menu.",
+        "circleCore": "Orange: The center closes the menu.",
+        "circleRing": "Green: This slot goes back to the normal menu.",
+        "sampleOne": "Editor",
+        "sampleTwo": "Browser",
+        "sampleThree": "Calculator"
+      },
+      "markDuplicates": "Mark programs that appear more than once with “×count”",
+      "categoriesEnable": "Sort favorites into your own categories (inner circle = categories)",
+      "categories": {
+        "legend": "Categories",
+        "explain": "Categories let you sort your favorites into groups, such as “Office” or “Games”. The Circle Menu then shows your categories inside. Clicking a category opens its programs outside. Without categories it shows all favorites in a single circle. A program may belong to several categories.",
+        "hint": "Programs without a category always stand in the outer circle. When you open a category, the outer circle shows its programs.",
+        "colorHint": "Each category can get its own color. It tints the category’s slot and its outer ring. Colors you have already used stay saved as circles you can pick again.",
+        "color": "Color for “{{name}}”",
+        "used": "Colors already used",
+        "useChosen": "Chosen color",
+        "useColor": "Use color {{color}}",
+        "defaultColor": "Default color",
+        "rename": "Rename",
+        "renameLabel": "New name for “{{name}}”",
+        "renameSave": "Apply",
+        "renameCancel": "Cancel",
+        "placeholder": "Name of the new category",
+        "add": "Add",
+        "remove": "Delete",
+        "confirmTitle": "Really delete the category “{{name}}”?",
+        "confirmText": "The programs stay in your favorites. If they are in no other category, they then stand in the outer default circle.",
+        "confirm": "Yes, delete",
+        "rejected": "The name is empty, too long (30 characters at most) or already taken."
+      },
+      "apps": {
+        "legend": "Step 1: Programs from the Start menu",
+        "legendSingle": "Programs from the Start menu",
+        "pickSingle": "Click “Add” next to a program and it appears in the Circle Menu. “Remove” takes it out again. With categories (submenu “Categories”) you can sort the programs into circles.",
+        "remove": "Remove",
+        "pickDrag": "Drag a program into a box below, or click “Add”. Drag an entry from a box back here to remove it.",
+        "search": "Search programs",
+        "add": "Add",
+        "chosen": "Added"
+      },
+      "boxes": {
+        "legend": "Step 2: Circles of the Circle Menu",
+        "hint": "Each box is a circle. The first is the outer default circle, the others are your categories. A program may stand in several boxes.",
+        "hintSingle": "These are the programs in your Circle Menu. Turn on categories (above) to get several boxes.",
+        "root": "Outer default circle",
+        "rootHint": "Always stands outside until you open a category.",
+        "single": "Your favorites",
+        "moveUp": "Move {{name}} forward",
+        "moveDown": "Move {{name}} back",
+        "showText": "Text",
+        "removeFrom": "Remove {{name}} from “{{box}}”",
+        "dropHere": "Drag here"
+      },
+      "cards": {
+        "center": "Apps in the circle center"
+      },
+      "ownIconSize": "Own icon size for the programs (otherwise as in “Appearance”)",
+      "iconPreview": "Preview: icon size {{percent}} %",
+      "ringText": {
+        "hint": "Only for the second ring with your programs. Set up the first ring under “Appearance”.",
+        "appearance": "Back to “Appearance” settings",
+        "needsCategories": "Available once categories are switched on."
+      }
+    },
+    "quit": "Quit program",
+    "areas": "Areas",
+    "on": "On",
+    "off": "Off",
+    "status": {
+      "profile": "Profile “{{name}}” · running",
+      "running": "running"
+    },
+    "search": {
+      "placeholder": "Find a setting",
+      "heading": "Search: “{{query}}”",
+      "nothing": "Nothing found."
+    },
+    "cards": {
+      "trigger": {
+        "hint": "How $t(appName) opens."
+      },
+      "windows": {
+        "title": "Original Windows menu",
+        "hint": "Second trigger for the normal context menu, in case the Circle Menu cannot do something."
+      },
+      "always": {
+        "title": "Always active"
+      },
+      "system": {
+        "hint": "Programs that come with Windows. When switched on, the Circle Menu opens there."
+      },
+      "other": {
+        "hint": "Installed programs you add yourself."
+      },
+      "special": {
+        "title": "Special slots"
+      },
+      "order": {
+        "title": "Order and views"
+      },
+      "theme": {
+        "title": "Circle Menu theme",
+        "hint": "Applies to the Circle Menu only. Choose the look of this window top left, below the logo."
+      },
+      "install": {
+        "title": "Install a plugin"
+      },
+      "author": {
+        "title": "Author"
+      },
+      "info": {
+        "title": "About $t(appName)"
+      }
+    },
+    "sizes": {
+      "menu": "Circle Menu size",
+      "label": "Text size",
+      "icon": "Icon size",
+      "opacity": "Slot opacity",
+      "contentOpacity": "Icon and text opacity",
+      "speed": "Duration",
+      "width": "Divider width"
+    },
+    "choice": {
+      "middleButton": {
+        "title": "Middle mouse button",
+        "note": "Click the mouse wheel."
+      },
+      "rightHold": {
+        "title": "Hold right mouse button",
+        "note": "A short click stays the Windows menu."
+      },
+      "rightClick": {
+        "title": "Replace right-click",
+        "note": "The Windows menu is blocked while the program runs."
+      },
+      "xButton1": {
+        "title": "“Back” side button",
+        "note": "Rear thumb button of the mouse."
+      },
+      "xButton2": {
+        "title": "“Forward” side button",
+        "note": "Front thumb button of the mouse."
+      },
+      "hotkey": {
+        "title": "Keyboard shortcut",
+        "note": "Freely selectable, e.g. Ctrl + A."
+      },
+      "hotkeyMouse": {
+        "title": "Key + mouse button",
+        "note": "E.g. Ctrl + middle mouse button."
+      },
+      "none": {
+        "title": "No second trigger",
+        "note": "Windows menu only through “More …”."
+      }
+    },
+    "uiTheme": {
+      "label": "Appearance of this window",
+      "auto": "Auto",
+      "autoHint": "Follow Windows",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": {
+      "title": "Language",
+      "hint": "Language of this window and of the Circle Menu.",
+      "more": "More languages will follow.",
+      "auto": {
+        "title": "Automatic",
+        "note": "As set in Windows."
+      },
+      "de": {
+        "title": "Deutsch",
+        "note": "Alle Texte auf Deutsch."
+      },
+      "en": {
+        "title": "English",
+        "note": "All texts in English."
+      }
+    },
+    "reset": {
+      "title": "Reset",
+      "hint": "Back to the state after installation. Your profiles are kept.",
+      "button": "Reset to factory settings",
+      "question": "All settings return to their initial state. Profiles, installed plugins, autostart and the desktop shortcut stay as they are."
+    },
+    "sections": {
+      "title": "Cards in this window",
+      "hint": "The collapsible areas on all pages.",
+      "multiple": "Allow several cards open at once (otherwise only one is open)"
+    }
+  },
+  "desktop": {
+    "menu": {
+      "close": "Close menu",
+      "back": "Back",
+      "new": "New",
+      "newFolder": "Folder",
+      "newText": "Text\ndocument",
+      "paste": "Paste",
+      "open": "Open",
+      "rename": "Rename",
+      "copy": "Copy",
+      "cut": "Cut",
+      "delete": "Recycle bin",
+      "label": "Context menu",
+      "properties": "Properties",
+      "more": "More …",
+      "undo": "Undo",
+      "refresh": "Refresh",
+      "settings": "Settings",
+      "apps": "Programs",
+      "showApps": "Show programs",
+      "standard": "Default",
+      "showActions": "Show functions",
+      "category": {
+        "system": "System",
+        "attack": "Attack",
+        "defence": "Defence",
+        "recon": "Recon"
+      },
+      "redo": "Redo",
+      "examples": "Example apps"
+    }
+  },
+  "brand": {
+    "by": "by"
+  }
+}
