@@ -1,6 +1,6 @@
 // Anfragen an die Profil-Schnittstelle. Jede Antwort bringt den neuen Stand mit.
 import type { ProfileStore, Settings } from '../../settings/settings-api.ts';
-import { call } from '../favorites/menu-torte.ts';
+import { call } from '../favorites/plugin-client.ts';
 
 export type Options = Pick<
   Settings,

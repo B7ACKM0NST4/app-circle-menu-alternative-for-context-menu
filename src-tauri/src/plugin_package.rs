@@ -1,4 +1,4 @@
-//! Liest ein Plugin-Paket (ZIP) und prüft es gegen die Richtlinien aus `docs/plugin-richtlinien.md`.
+//! Liest ein Plugin-Paket (ZIP) und prüft es gegen die Richtlinien aus `docs/plugin-guidelines.md`.
 //! Es wird nie „entpackt“: Gelesen werden nur die bekannten Dateien, in den Arbeitsspeicher.
 
 use std::collections::HashMap;
@@ -219,7 +219,7 @@ pub mod tests {
     #[test]
     fn bundled_packages_are_accepted() {
         let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../plugins");
-        for name in ["beispiel", "favoriten", "profilkategorien"] {
+        for name in ["example", "favorites", "profile-categories"] {
             let package = open_package(&folder.join(format!("{name}.zip"))).expect(name);
             assert!(package.manifest.detail_texts.contains_key("en"), "{name}");
         }

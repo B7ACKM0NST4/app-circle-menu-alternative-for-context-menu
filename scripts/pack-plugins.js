@@ -5,9 +5,9 @@ import { crc32, deflateRawSync } from 'node:zlib';
 
 const FILES = ['plugin.json', 'info.json', 'main.js', 'preview.svg'];
 const PLUGINS = {
-  favoriten: [...FILES, 'preview.en.svg'],
-  beispiel: FILES,
-  profilkategorien: [...FILES, 'preview.en.svg'],
+  favorites: [...FILES, 'preview.en.svg'],
+  example: FILES,
+  'profile-categories': [...FILES, 'preview.en.svg'],
 };
 
 const DEFLATE = 8;

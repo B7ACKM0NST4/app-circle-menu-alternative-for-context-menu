@@ -6,7 +6,7 @@ import { createI18n } from '../../i18n.ts';
 import type { Settings } from '../../settings/settings-api.ts';
 import '../../theme.css';
 import '../../settings/SettingsApp.css';
-import { call } from '../favorites/menu-torte.ts';
+import { call } from '../favorites/plugin-client.ts';
 import { CategoriesPage } from './CategoriesPage.tsx';
 import { onOptions, request, type Options } from './profiles-api.ts';
 

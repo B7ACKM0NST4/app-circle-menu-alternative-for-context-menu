@@ -4,8 +4,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 system=$(cd "$here/../.." && pwd)
-# Der gemeinsame Quellcode aller Systeme; hier liegt nur, was allein CachyOS betrifft.
-shared=$(cd "$system/../../Alle Systeme/projektDateien" && pwd)
+shared=$system
 target=${1:?Zielordner fehlt}
 mkdir -p "$target"
 cp "$here/PKGBUILD" "$shared"/packaging/linux/* "$target/"

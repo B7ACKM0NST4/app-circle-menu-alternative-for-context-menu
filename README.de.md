@@ -20,11 +20,28 @@ Ubuntu mit Wayland, also auch Ubuntu 26.04, wird noch nicht unterstützt.
 
 Die Oberfläche gibt es auf Deutsch und Englisch. Circle Menu läuft ohne Adminrechte und zeichnet keine Tastatureingaben auf.
 
+## Aufbau des Projekts
+
+| Ordner | Inhalt |
+|---|---|
+| `src/` | Oberfläche: der Kreis, das Einstellungsfenster und die Quellen der Plugins (React, TypeScript) |
+| `src-tauri/` | Programmkern für alle Systeme (Rust, Tauri 2); die Linux-Teile liegen in `src-tauri/src/linux/` |
+| `public/locales/` | Texte auf Deutsch und Englisch |
+| `plugins/` | Mitgelieferte Plugins, fertig zum Packen als ZIP-Datei |
+| `kwin-plugin/` | KWin-Erweiterung für den Rechtsklick auf dem KDE-Desktop (nur CachyOS) |
+| `packaging/deb/` | Baut die `.deb`-Datei für Ubuntu |
+| `packaging/arch/` | Baut das pacman-Paket für CachyOS |
+| `packaging/linux/` | Startskript und Menüeinträge, gemeinsam für Ubuntu und CachyOS |
+| `scripts/` | Hilfsskripte für die Entwicklung |
+| `docs/` | Plugin-Richtlinien |
+
+Kommentare im Code sind auf Deutsch, Namen auf Englisch.
+
 ## Aus dem Quellcode bauen
 
-Nötig sind Node.js, pnpm und Rust. Der gemeinsame Quellcode liegt in `Alle Systeme/projektDateien`.
+Nötig sind Node.js, pnpm und Rust. Alle Befehle im Hauptordner des Projekts ausführen.
 
-**Windows 11** braucht außerdem die Visual Studio Build Tools mit „Desktopentwicklung mit C++“. In `Alle Systeme\projektDateien`:
+**Windows 11** braucht außerdem die Visual Studio Build Tools mit „Desktopentwicklung mit C++“.:
 
 ```powershell
 pnpm install
@@ -35,20 +52,29 @@ pnpm tauri build --bundles nsis
 
 ```bash
 sudo apt install build-essential libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
-"Ubuntu/projektDateien/packaging/deb/build.sh" <Zielordner>
+./packaging/deb/build.sh <Zielordner>
 ```
 
 **CachyOS** erzeugt ein Paket für pacman:
 
 ```bash
-"Cachy OS/projektDateien/packaging/arch/build.sh" <Zielordner>
+./packaging/arch/build.sh <Zielordner>
 ```
 
 Der Rechtsklick auf dem KDE-Desktop nutzt eine KWin-Erweiterung, die nur zu der KWin-Version passt, mit der sie gebaut wurde. Nach einem Plasma-Update das Paket neu bauen.
 
+## Prüfungen ausführen
+
+```bash
+pnpm install
+pnpm pack:plugins    # die Rust-Tests brauchen die ZIP-Dateien
+pnpm lint && pnpm test && pnpm build
+cd src-tauri && cargo test
+```
+
 ## Plugins
 
-Plugins sind ZIP-Dateien, die du in den Einstellungen unter „Plugins“ hinzufügst. Sie laufen abgeschottet vom Programm und bekommen nur die Rechte, die sie verlangen. Wie ein Plugin aufgebaut ist, steht in den [Plugin-Richtlinien](docs/plugin-richtlinien.md).
+Plugins sind ZIP-Dateien, die du in den Einstellungen unter „Plugins“ hinzufügst. Sie laufen abgeschottet vom Programm und bekommen nur die Rechte, die sie verlangen. Wie ein Plugin aufgebaut ist, steht in den [Plugin-Richtlinien](docs/plugin-guidelines.de.md).
 
 Plugins anderer Entwickler prüfe ich nicht und übernehme dafür keine Haftung. Installiere nur Plugins aus Quellen, denen du vertraust.
 

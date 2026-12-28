@@ -3,7 +3,7 @@
 # Aufruf: packaging/deb/build.sh <Ordner für die fertige Datei>
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-shared=$(cd "$here/../../../../Alle Systeme/projektDateien" && pwd)
+shared=$(cd "$here/../.." && pwd)
 target=${1:?Zielordner fehlt}
 mkdir -p "$target"
 target=$(cd "$target" && pwd)

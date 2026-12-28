@@ -8,7 +8,7 @@ import type { Settings } from '../../settings/settings-api.ts';
 import '../../theme.css';
 import '../../settings/SettingsApp.css';
 import { EMPTY_DATA, toMenuModel, type FavoritesData } from './favorites-data.ts';
-import { call } from './menu-torte.ts';
+import { call } from './plugin-client.ts';
 
 const APPEARANCE = [
   'iconSize',

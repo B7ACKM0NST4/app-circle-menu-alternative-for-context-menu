@@ -1,5 +1,7 @@
 # Richtlinien für Plugins des Circle Menus
 
+[English version](plugin-guidelines.md)
+
 ## Das Paket
 
 Ein Plugin ist **eine ZIP-Datei**, höchstens 4 MB. Die Dateien liegen direkt darin (oder alle zusammen in
@@ -78,7 +80,7 @@ Skripte nachladen. Es spricht nur über `window.menuTorte.call(frage, werte)`, d
 | `profiles.run` `{ request }` | `profiles` | Kategorien und Profile, siehe `src-tauri/src/plugin_profiles.rs` |
 | `legacy.favorites` | `programs` | bisher eingebaute Favoriten |
 
-Vorlage: `plugins/beispiel/`.
+Vorlage: `plugins/example/`.
 
 ## Gute Sitte (nicht automatisch prüfbar)
 

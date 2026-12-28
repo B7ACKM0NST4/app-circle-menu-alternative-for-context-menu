@@ -29,10 +29,10 @@ function inlineCss(): Plugin {
   };
 }
 
-const FAVORITES = { source: 'favorites', folder: 'favoriten' };
+const FAVORITES = { source: 'favorites', folder: 'favorites' };
 const PLUGINS: Readonly<Record<string, { source: string; folder: string }>> = {
   favorites: FAVORITES,
-  profiles: { source: 'profiles', folder: 'profilkategorien' },
+  profiles: { source: 'profiles', folder: 'profile-categories' },
 };
 
 export default defineConfig(({ mode }) => {

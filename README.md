@@ -20,11 +20,28 @@ Ubuntu with Wayland, including Ubuntu 26.04, is not supported yet.
 
 The interface is available in English and German. Circle Menu runs without administrator rights and does not record keyboard input.
 
+## Project structure
+
+| Folder | Content |
+|---|---|
+| `src/` | Interface: the circle, the settings window and the plugin sources (React, TypeScript) |
+| `src-tauri/` | Program core for all systems (Rust, Tauri 2); the Linux parts are in `src-tauri/src/linux/` |
+| `public/locales/` | Texts in English and German |
+| `plugins/` | Included plugins, ready to be packed as ZIP files |
+| `kwin-plugin/` | KWin extension for the right-click on the KDE desktop (CachyOS only) |
+| `packaging/deb/` | Builds the `.deb` file for Ubuntu |
+| `packaging/arch/` | Builds the pacman package for CachyOS |
+| `packaging/linux/` | Start script and menu entries, shared by Ubuntu and CachyOS |
+| `scripts/` | Helper scripts for development |
+| `docs/` | Plugin guidelines |
+
+Comments in the code are in German, names are in English.
+
 ## Building from source
 
-You need Node.js, pnpm and Rust. The shared source code is in `Alle Systeme/projektDateien`.
+You need Node.js, pnpm and Rust. Run all commands in the main folder of the project.
 
-**Windows 11** also needs the Visual Studio Build Tools with "Desktop development with C++". In `Alle Systeme\projektDateien`:
+**Windows 11** also needs the Visual Studio Build Tools with "Desktop development with C++".:
 
 ```powershell
 pnpm install
@@ -35,20 +52,29 @@ pnpm tauri build --bundles nsis
 
 ```bash
 sudo apt install build-essential libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
-"Ubuntu/projektDateien/packaging/deb/build.sh" <target folder>
+./packaging/deb/build.sh <target folder>
 ```
 
 **CachyOS** creates a package for pacman:
 
 ```bash
-"Cachy OS/projektDateien/packaging/arch/build.sh" <target folder>
+./packaging/arch/build.sh <target folder>
 ```
 
 The right-click on the KDE desktop uses a KWin extension that only fits the KWin version it was built with. Rebuild the package after a Plasma update.
 
+## Running the checks
+
+```bash
+pnpm install
+pnpm pack:plugins    # the Rust tests need the ZIP files
+pnpm lint && pnpm test && pnpm build
+cd src-tauri && cargo test
+```
+
 ## Plugins
 
-Plugins are ZIP files that you add in the settings under "Plugins". They run isolated from the program and only get the permissions they ask for. How a plugin is built is described in the [plugin guidelines](docs/plugin-richtlinien.md) (German).
+Plugins are ZIP files that you add in the settings under "Plugins". They run isolated from the program and only get the permissions they ask for. How a plugin is built is described in the [plugin guidelines](docs/plugin-guidelines.md).
 
 I do not check plugins by other developers and accept no liability for them. Only install plugins from sources you trust.
 
