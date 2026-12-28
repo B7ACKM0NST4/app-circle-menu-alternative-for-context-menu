@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   // Gebautes und Kopien: dort steht nichts, was von Hand geschrieben ist.
-  globalIgnores(['dist', 'src-tauri', 'plugins', 'portable', 'docs', 'screenshots']),
+  globalIgnores(['dist', 'src-tauri', 'plugins', 'portable', 'docs', 'private', 'screenshots']),
   {
     files: ['src/**/*.{ts,tsx}'],
     extends: [js.configs.recommended, tseslint.configs.strictTypeChecked],

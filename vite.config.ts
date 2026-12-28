@@ -11,6 +11,7 @@ export default defineConfig(() => ({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
   },
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
@@ -33,8 +34,8 @@ export default defineConfig(() => ({
         }
       : { overlay: false },
     watch: {
-      // 3. tell Vite to ignore watching `src-tauri`
-      ignored: ["**/src-tauri/**"],
+      // 3. tell Vite to ignore watching `src-tauri` (and local files in `private`)
+      ignored: ["**/src-tauri/**", "**/private/**"],
     },
   },
 }));
