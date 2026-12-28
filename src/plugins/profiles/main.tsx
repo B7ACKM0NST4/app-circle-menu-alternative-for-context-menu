@@ -1,4 +1,4 @@
-// Einstieg des Plugins „Profilkategorien“: Es läuft allein in seinem Rahmen und bringt alles mit.
+// Einstieg des Plugins „Profile Categories“: Es läuft allein in seinem Rahmen und bringt alles mit.
 import { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { I18nextProvider } from 'react-i18next';
