@@ -19,7 +19,7 @@ Das Circle Menu öffnet sich auf dem Desktop, im Dateimanager, in Texteditoren u
 | Ubuntu **mit Wayland**, auch Ubuntu 26.04 | – | – | geht noch nicht, geplant |
 | CachyOS, KDE Plasma mit Wayland | Dolphin | Rechtsklick auf dem Desktop, sonst Tastenkombination | im Test |
 
-**Ubuntu 24.04 startet normalerweise mit Wayland**, dort öffnet sich der Kreis noch nicht. Melde dich ab, wähle deinen Namen, klicke unten rechts auf das Zahnrad und nimm „Ubuntu auf Xorg“. Was gerade läuft, zeigt `echo $XDG_SESSION_TYPE`.
+**Zorin OS 18 und Ubuntu 24.04 starten normalerweise mit Wayland**, dort öffnet sich der Kreis noch nicht. Melde dich ab, wähle deinen Namen, klicke unten rechts auf das Zahnrad und nimm „Zorin Desktop on Xorg“ oder „Ubuntu auf Xorg“. Was gerade läuft, zeigt `echo $XDG_SESSION_TYPE`.
 
 ## Download
 

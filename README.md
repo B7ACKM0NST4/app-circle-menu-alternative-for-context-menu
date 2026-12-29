@@ -19,7 +19,7 @@ It opens on the desktop, in the file manager, in text editors and in programs yo
 | Ubuntu **with Wayland**, including Ubuntu 26.04 | – | – | does not work yet, planned |
 | CachyOS, KDE Plasma with Wayland | Dolphin | right-click on the desktop, keyboard shortcut elsewhere | in testing |
 
-**Ubuntu 24.04 normally starts with Wayland**, where the circle does not open yet. Log out, select your name, click the gear icon at the bottom right and choose "Ubuntu on Xorg". `echo $XDG_SESSION_TYPE` shows what is running.
+**Zorin OS 18 and Ubuntu 24.04 normally start with Wayland**, where the circle does not open yet. Log out, select your name, click the gear icon at the bottom right and choose "Zorin Desktop on Xorg" or "Ubuntu on Xorg". `echo $XDG_SESSION_TYPE` shows what is running.
 
 ## Download
 
