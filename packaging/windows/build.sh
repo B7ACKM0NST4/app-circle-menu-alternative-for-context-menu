@@ -29,8 +29,8 @@ git -C "$shared" archive HEAD | docker run --rm --interactive \
     mkdir /tmp/portable
     cp "$build/circle-menu-alternative-for-context-menu.exe" "/tmp/portable/Circle Menu.exe"
     cp LICENSE /tmp/portable/LICENSE.txt
-    rm -f /out/Circle-Menu_Portable.zip
-    (cd /tmp/portable && zip -q -9 /out/Circle-Menu_Portable.zip "Circle Menu.exe" LICENSE.txt)
-    cp "$build"/bundle/nsis/*.exe /out/Circle-Menu_Installer.exe
-    chown "$OWNER" /out/Circle-Menu_Installer.exe /out/Circle-Menu_Portable.zip
+    rm -f /out/Circle-Menu_Windows-11_Portable.zip
+    (cd /tmp/portable && zip -q -9 /out/Circle-Menu_Windows-11_Portable.zip "Circle Menu.exe" LICENSE.txt)
+    cp "$build"/bundle/nsis/*.exe /out/Circle-Menu_Windows-11_Installer.exe
+    chown "$OWNER" /out/Circle-Menu_Windows-11_Installer.exe /out/Circle-Menu_Windows-11_Portable.zip
   '

@@ -34,8 +34,8 @@ Fertige Dateien liegen auf der [Seite „Releases“](https://github.com/B7ACKM0
 |---|---|
 | `Circle-Menu_Zorin-Ubuntu.deb` | Zorin OS 18 und Ubuntu 24.04, mit X11 |
 | `Circle-Menu_CachyOS.pkg.tar.zst` | CachyOS mit KDE Plasma 6.8.4 |
-| `Circle-Menu_Installer.exe` | Windows 11, installiert für den aktuellen Benutzer |
-| `Circle-Menu_Portable.zip` | Windows 11, läuft ohne Installation |
+| `Circle-Menu_Windows-11_Installer.exe` | Windows 11, installiert für den aktuellen Benutzer |
+| `Circle-Menu_Windows-11_Portable.zip` | Windows 11, läuft ohne Installation |
 | `Plugin_….zip` | Plugins nach Wunsch, in den Einstellungen hinzufügen, nicht entpacken |
 
 Unter Zorin OS und Ubuntu im Ordner des Downloads installieren:
@@ -59,7 +59,7 @@ sha256sum --check --ignore-missing SHA256SUMS.txt     # Linux
 ```
 
 ```powershell
-Get-FileHash .\Circle-Menu_Installer.exe              # Windows, mit der Datei vergleichen
+Get-FileHash .\Circle-Menu_Windows-11_Installer.exe              # Windows, mit der Datei vergleichen
 ```
 
 Du kannst auch prüfen, dass GitHub eine Datei aus diesem Quellcode gebaut hat: `gh attestation verify <Datei> --repo B7ACKM0NST4/app-circle-menu-alternative-for-context-menu`
