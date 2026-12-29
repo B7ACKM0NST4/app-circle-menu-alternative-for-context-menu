@@ -8,7 +8,7 @@ Das Circle Menu öffnet sich auf dem Desktop, im Dateimanager, in Texteditoren u
 
 ![Einstellungen des Circle Menus, Seite „Aussehen“, mit einer Vorschau des Kreises](docs/images/appearance-de.png)
 
-**Stand:** Version 0.1.0, noch im Test. Was sich geändert hat, steht in den [Änderungen](CHANGELOG.de.md).
+**Stand:** Version 0.1.1, noch im Test. Was sich geändert hat, steht in den [Änderungen](CHANGELOG.de.md).
 
 ## Systeme und Stand
 
@@ -23,6 +23,8 @@ Das Circle Menu öffnet sich auf dem Desktop, im Dateimanager, in Texteditoren u
 
 > [!CAUTION]
 > **CachyOS: Auf dem Desktop gibt es kein „Wiederholen“.** Der KDE-Desktop selbst kann nur „Rückgängig“, darum zeigt der Kreis „Wiederholen“ dort nicht an. In Dolphin und in anderen Programmen bleibt es im Kreis.
+>
+> **Linux: „Rückgängig“ entfernt kein Textdokument, das du mit „Neu“ angelegt hast.** Der Desktop weiß davon nichts und nimmt vielleicht eine frühere Aktion zurück. Lege die Datei stattdessen in den Papierkorb.
 
 ## Download
 
@@ -31,6 +33,7 @@ Fertige Dateien liegen auf der [Seite „Releases“](https://github.com/B7ACKM0
 | Datei | Für |
 |---|---|
 | `Circle-Menu_Zorin-Ubuntu.deb` | Zorin OS 18 und Ubuntu 24.04, mit X11 |
+| `Circle-Menu_CachyOS.pkg.tar.zst` | CachyOS mit KDE Plasma 6.8.4 |
 | `Circle-Menu_Installer.exe` | Windows 11, installiert für den aktuellen Benutzer |
 | `Circle-Menu_Portable.zip` | Windows 11, läuft ohne Installation |
 | `Plugin_….zip` | Plugins nach Wunsch, in den Einstellungen hinzufügen, nicht entpacken |
@@ -41,7 +44,13 @@ Unter Zorin OS und Ubuntu im Ordner des Downloads installieren:
 sudo apt install ./Circle-Menu_Zorin-Ubuntu.deb
 ```
 
-Für CachyOS gibt es noch keine fertige Datei, du kannst sie aber [selbst bauen](#aus-dem-quellcode-bauen).
+Unter CachyOS installieren:
+
+```bash
+sudo pacman -U ./Circle-Menu_CachyOS.pkg.tar.zst
+```
+
+Nach einem Plasma-Update geht der Rechtsklick auf dem Desktop vielleicht nicht mehr, bis es ein neues Paket gibt. Die Tastenkombination geht weiter. Du kannst das Paket auch [selbst bauen](#aus-dem-quellcode-bauen).
 
 Dieses Repository ist die einzige offizielle Quelle. Zu jedem Release gehört eine Datei `SHA256SUMS.txt`. Damit prüfst du deinen Download:
 

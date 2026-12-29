@@ -1,6 +1,6 @@
 [package]
 name = "circle-menu-alternative-for-context-menu"
-version = "0.1.0"
+version = "0.1.1"
 description = "Circle Menu"
 authors = ["B7ACKM0NST4"]
 license = "GPL-3.0-or-later"

@@ -1,6 +1,6 @@
 # Maintainer: B7ACKM0NST4
 pkgname=circle-menu-alternative-for-context-menu
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Circle Menu: an alternative to the context menu for the desktop and the file manager'
 arch=('x86_64')

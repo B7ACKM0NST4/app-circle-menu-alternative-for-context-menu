@@ -4,9 +4,11 @@
 
 All notable changes for users of Circle Menu, newest version first. There is one changelog for all systems; if a change only affects one system, its name is at the beginning.
 
-## Unreleased
+## 0.1.1 – 2026-12-29
 
+- **CachyOS:** first finished file, a package for pacman
 - **CachyOS:** the circle on the desktop no longer shows "Redo", because the KDE desktop only supports "Undo". It stays in Dolphin and in other programs.
+- **Linux, known issue:** "Undo" does not remove a text document created with "New" and may undo an earlier action instead
 
 ## 0.1.0 – 2026-12-29
 
@@ -20,4 +22,4 @@ First public version, still in testing.
 - Available in English and German
 - **Windows 11:** installer and portable version
 - **Ubuntu 24.04 and Zorin OS 18:** only with an X11 session. With Wayland, and therefore on Ubuntu 26.04, the circle does not open yet; the settings tell you so.
-- **CachyOS (KDE Plasma with Wayland):** no finished file yet, only the source code. Right-click on the desktop, key combination in Dolphin and the programs you choose
+- **CachyOS (KDE Plasma with Wayland):** only the source code. Right-click on the desktop, key combination in Dolphin and the programs you choose

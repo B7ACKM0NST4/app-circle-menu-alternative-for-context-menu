@@ -1,5 +1,5 @@
-# Bei einem Tag wie v0.1.0 entsteht ein Release-Entwurf für Zorin OS/Ubuntu und Windows, den erst
-# ein Mensch veröffentlicht. Von Hand gestartet, liegen alle Pakete nur als Anhang am Lauf.
+# Bei einem Tag wie v0.1.0 entsteht ein Release-Entwurf für alle Systeme, den erst ein Mensch
+# veröffentlicht. Von Hand gestartet, liegen die Pakete nur als Anhang am Lauf.
 name: Release
 
 on:
@@ -47,9 +47,7 @@ jobs:
           path: out/
           if-no-files-found: error
 
-  # Gehört noch nicht zum Release, darum nur beim Start von Hand.
   cachyos:
-    if: github.ref_type != 'tag'
     runs-on: ubuntu-24.04
     container: archlinux:latest
     steps:
@@ -61,7 +59,7 @@ jobs:
           chown -R builder .
           runuser -u builder -- ./packaging/arch/build.sh out
           mkdir packages
-          cp out/*.pkg.tar.zst packages/
+          cp out/*.pkg.tar.zst packages/Circle-Menu_CachyOS.pkg.tar.zst
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cachyos
@@ -84,7 +82,7 @@ jobs:
           if-no-files-found: error
 
   draft:
-    needs: [windows, ubuntu, plugins]
+    needs: [windows, ubuntu, cachyos, plugins]
     if: github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     permissions:

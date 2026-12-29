@@ -8,7 +8,7 @@ It opens on the desktop, in the file manager, in text editors and in programs yo
 
 ![Settings of Circle Menu, page “Appearance”, with a preview of the circle](docs/images/appearance-en.png)
 
-**Status:** version 0.1.0, still in testing. What has changed is in the [changelog](CHANGELOG.md).
+**Status:** version 0.1.1, still in testing. What has changed is in the [changelog](CHANGELOG.md).
 
 ## Systems and status
 
@@ -23,6 +23,8 @@ It opens on the desktop, in the file manager, in text editors and in programs yo
 
 > [!CAUTION]
 > **CachyOS: there is no "Redo" on the desktop.** The KDE desktop itself only supports "Undo", so the circle does not show "Redo" there. In Dolphin and in other programs, "Redo" stays in the circle.
+>
+> **Linux: "Undo" does not remove a text document you created with "New".** The desktop does not know about it and may undo an earlier action instead. Move the file to the trash.
 
 ## Download
 
@@ -31,6 +33,7 @@ Finished files are on the [releases page](https://github.com/B7ACKM0NST4/app-cir
 | File | For |
 |---|---|
 | `Circle-Menu_Zorin-Ubuntu.deb` | Zorin OS 18 and Ubuntu 24.04, with X11 |
+| `Circle-Menu_CachyOS.pkg.tar.zst` | CachyOS with KDE Plasma 6.8.4 |
 | `Circle-Menu_Installer.exe` | Windows 11, installs for the current user |
 | `Circle-Menu_Portable.zip` | Windows 11, runs without installing |
 | `Plugin_….zip` | optional plugins, add them in the settings without unpacking |
@@ -41,7 +44,13 @@ Install on Zorin OS and Ubuntu, in the folder of the download:
 sudo apt install ./Circle-Menu_Zorin-Ubuntu.deb
 ```
 
-There is no finished file for CachyOS yet, but you can [build it yourself](#building-from-source).
+Install on CachyOS:
+
+```bash
+sudo pacman -U ./Circle-Menu_CachyOS.pkg.tar.zst
+```
+
+After a Plasma update, the right-click on the desktop may stop working until there is a new package. The keyboard shortcut keeps working. You can also [build the package yourself](#building-from-source).
 
 This repository is the only official source. Every release contains a file `SHA256SUMS.txt`. To check your download, compare the checksum:
 

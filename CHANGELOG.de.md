@@ -4,9 +4,11 @@
 
 Alle wichtigen Änderungen für Nutzer des Circle Menus, die neueste Version zuerst. Es gibt ein Changelog für alle Systeme; betrifft eine Änderung nur eines davon, steht sein Name davor.
 
-## Unveröffentlicht
+## 0.1.1 – 29.12.2026
 
+- **CachyOS:** erste fertige Datei, ein Paket für pacman
 - **CachyOS:** Der Kreis auf dem Desktop zeigt „Wiederholen“ nicht mehr an, weil der KDE-Desktop nur „Rückgängig“ kann. In Dolphin und in anderen Programmen bleibt es.
+- **Linux, bekanntes Problem:** „Rückgängig“ entfernt kein Textdokument, das mit „Neu“ angelegt wurde, und nimmt vielleicht eine frühere Aktion zurück
 
 ## 0.1.0 – 29.12.2026
 
@@ -20,4 +22,4 @@ Erste öffentliche Version, noch im Test.
 - Verfügbar auf Deutsch und Englisch
 - **Windows 11:** Installer und portable Fassung
 - **Ubuntu 24.04 und Zorin OS 18:** nur in einer Sitzung mit X11. Unter Wayland, also auch unter Ubuntu 26.04, öffnet sich der Kreis noch nicht; die Einstellungen weisen darauf hin.
-- **CachyOS (KDE Plasma mit Wayland):** noch keine fertige Datei, nur der Quellcode. Rechtsklick auf dem Desktop, Tastenkombination in Dolphin und in ausgewählten Programmen
+- **CachyOS (KDE Plasma mit Wayland):** nur der Quellcode. Rechtsklick auf dem Desktop, Tastenkombination in Dolphin und in ausgewählten Programmen
