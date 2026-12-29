@@ -224,6 +224,7 @@ fn open_menu(app: &AppHandle, report: Report) {
         spot,
         has_item,
         can_paste,
+        can_redo: context != Context::Desktop,
         native_menu: true,
     };
     overlay::show_at(app, x, y, menu);

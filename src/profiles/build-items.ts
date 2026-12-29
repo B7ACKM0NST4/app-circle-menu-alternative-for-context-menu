@@ -14,6 +14,8 @@ export interface MenuContext {
   readonly spot?: 'files' | 'address' | 'text';
   readonly hasItem: boolean;
   readonly canPaste: boolean;
+  // Der Desktop von KDE kennt „Rückgängig“, aber kein „Wiederholen“.
+  readonly canRedo: boolean;
   // Bei „Rechtsklick ersetzen“ gibt es das originale Windows-Menü nicht mehr.
   readonly nativeMenu: boolean;
 }
@@ -144,7 +146,7 @@ export function buildItems(
       },
       action('paste', !menu.canPaste),
       action('undo'),
-      action('redo'),
+      ...(menu.canRedo ? [action('redo')] : []),
       action('refresh'),
       ...more,
     ],

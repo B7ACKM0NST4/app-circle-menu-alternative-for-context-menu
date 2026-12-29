@@ -20,6 +20,8 @@ pub struct MenuContext {
     pub spot: Spot,
     pub has_item: bool,
     pub can_paste: bool,
+    /// Der Desktop von KDE kennt „Rückgängig“, aber kein „Wiederholen“.
+    pub can_redo: bool,
     /// Zeigt die Torte „Mehr …“ für das Windows-Menü?
     pub native_menu: bool,
 }
@@ -128,6 +130,7 @@ pub fn try_pie(app: AppHandle) {
             spot: Spot::Files,
             has_item: false,
             can_paste: true,
+            can_redo: true,
             native_menu: false,
         },
     );

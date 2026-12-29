@@ -15,6 +15,7 @@ const onFile: MenuContext = {
   context: 'explorer',
   hasItem: true,
   canPaste: true,
+  canRedo: true,
   nativeMenu: true,
 };
 const onEmptySpace: MenuContext = { ...onFile, context: 'desktop', hasItem: false };
@@ -27,6 +28,16 @@ describe('buildItems', () => {
 
   it('offers new folder, paste and view actions on empty space', () => {
     expect(ids(onEmptySpace)).toEqual(['new', 'paste', 'undo', 'redo', 'refresh', 'more']);
+  });
+
+  it('leaves out Redo where the desktop does not support it', () => {
+    expect(ids({ ...onEmptySpace, canRedo: false })).toEqual([
+      'new',
+      'paste',
+      'undo',
+      'refresh',
+      'more',
+    ]);
   });
 
   it('locks paste while no files are in the clipboard', () => {
@@ -45,6 +56,7 @@ describe('buildItems', () => {
       context: 'explorer',
       hasItem: false,
       canPaste: false,
+      canRedo: true,
       nativeMenu: true,
     } as const;
     const address = buildItems({ ...menu, spot: 'address' }, (key) => key, run);

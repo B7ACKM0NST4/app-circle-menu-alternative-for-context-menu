@@ -4,6 +4,10 @@
 
 Alle wichtigen Änderungen für Nutzer des Circle Menus, die neueste Version zuerst. Es gibt ein Changelog für alle Systeme; betrifft eine Änderung nur eines davon, steht sein Name davor.
 
+## Unveröffentlicht
+
+- **CachyOS:** Der Kreis auf dem Desktop zeigt „Wiederholen“ nicht mehr an, weil der KDE-Desktop nur „Rückgängig“ kann. In Dolphin und in anderen Programmen bleibt es.
+
 ## 0.1.0 – 29.12.2026
 
 Erste öffentliche Version, noch im Test.

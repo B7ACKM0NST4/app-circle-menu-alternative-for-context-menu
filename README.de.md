@@ -21,6 +21,9 @@ Das Circle Menu öffnet sich auf dem Desktop, im Dateimanager, in Texteditoren u
 
 **Zorin OS 18 und Ubuntu 24.04 starten normalerweise mit Wayland**, dort öffnet sich der Kreis noch nicht. Melde dich ab, wähle deinen Namen, klicke unten rechts auf das Zahnrad und nimm „Zorin Desktop on Xorg“ oder „Ubuntu auf Xorg“. Was gerade läuft, zeigt `echo $XDG_SESSION_TYPE`.
 
+> [!CAUTION]
+> **CachyOS: Auf dem Desktop gibt es kein „Wiederholen“.** Der KDE-Desktop selbst kann nur „Rückgängig“, darum zeigt der Kreis „Wiederholen“ dort nicht an. In Dolphin und in anderen Programmen bleibt es im Kreis.
+
 ## Download
 
 Fertige Dateien liegen auf der [Seite „Releases“](https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu/releases):

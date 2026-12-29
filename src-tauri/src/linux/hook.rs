@@ -469,6 +469,7 @@ fn open_menu(app: &AppHandle, x: i32, y: i32) {
             spot,
             has_item,
             can_paste,
+            can_redo: true,
             native_menu: native_menu_allowed(),
         },
     );

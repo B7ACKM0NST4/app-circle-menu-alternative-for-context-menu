@@ -21,6 +21,9 @@ It opens on the desktop, in the file manager, in text editors and in programs yo
 
 **Zorin OS 18 and Ubuntu 24.04 normally start with Wayland**, where the circle does not open yet. Log out, select your name, click the gear icon at the bottom right and choose "Zorin Desktop on Xorg" or "Ubuntu on Xorg". `echo $XDG_SESSION_TYPE` shows what is running.
 
+> [!CAUTION]
+> **CachyOS: there is no "Redo" on the desktop.** The KDE desktop itself only supports "Undo", so the circle does not show "Redo" there. In Dolphin and in other programs, "Redo" stays in the circle.
+
 ## Download
 
 Finished files are on the [releases page](https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu/releases):

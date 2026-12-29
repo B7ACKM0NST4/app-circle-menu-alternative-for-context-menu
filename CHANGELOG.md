@@ -4,6 +4,10 @@
 
 All notable changes for users of Circle Menu, newest version first. There is one changelog for all systems; if a change only affects one system, its name is at the beginning.
 
+## Unreleased
+
+- **CachyOS:** the circle on the desktop no longer shows "Redo", because the KDE desktop only supports "Undo". It stays in Dolphin and in other programs.
+
 ## 0.1.0 – 2026-12-29
 
 First public version, still in testing.
