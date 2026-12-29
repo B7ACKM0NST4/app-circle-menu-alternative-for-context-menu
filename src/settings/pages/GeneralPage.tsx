@@ -26,7 +26,11 @@ import { ShortcutPreview } from '../ShortcutPreview.tsx';
 import { Slider } from '../Slider.tsx';
 import { Toggle } from '../Toggle.tsx';
 import { ConfirmDialog } from '../ConfirmDialog.tsx';
-import { useDesktopRightClick, useMouseTriggers } from '../use-mouse-triggers.ts';
+import {
+  useDesktopRightClick,
+  useMouseTriggers,
+  useTriggerAvailable,
+} from '../use-mouse-triggers.ts';
 import type { PageProps } from './page-props.ts';
 
 const MODIFIER_CODES = /^(Control|Alt|Shift|Meta)(Left|Right)$/;
@@ -36,6 +40,7 @@ export function GeneralPage({ settings, change }: PageProps) {
   const { t } = useTranslation();
   const [autostart, setAutostart] = useState(false);
   const [shortcut, setShortcut] = useState(false);
+  const triggerAvailable = useTriggerAvailable();
   const mouseTriggers = useMouseTriggers();
   const desktopRightClick = useDesktopRightClick();
   const [askReset, setAskReset] = useState(false);
@@ -104,13 +109,16 @@ export function GeneralPage({ settings, change }: PageProps) {
   }
 
   const withMouse = isMouseKey(settings.hotkey.key);
-  const keyboardKind = !mouseTriggers || (settings.trigger === 'hotkey' && !withMouse);
-  const mouseKind = !keyboardKind && settings.trigger === 'hotkey';
+  const keyboardKind =
+    triggerAvailable && (!mouseTriggers || (settings.trigger === 'hotkey' && !withMouse));
+  const mouseKind = mouseTriggers && !keyboardKind && settings.trigger === 'hotkey';
   // Eine Kombination mit Maustaste, etwa aus einem Profil von Windows, ersetzt kde.rs genauso.
   const keyboardHotkey = withMouse ? DEFAULT_HOTKEY : settings.hotkey;
   const triggerKind = keyboardKind ? 'hotkey' : mouseKind ? 'hotkeyMouse' : settings.trigger;
 
-  const triggerName = t(`settings.choice.${triggerKind}.title`);
+  const triggerName = triggerAvailable
+    ? t(`settings.choice.${triggerKind}.title`)
+    : t('settings.status.noTrigger');
 
   return (
     <>
@@ -122,7 +130,10 @@ export function GeneralPage({ settings, change }: PageProps) {
         value={triggerName}
         first
       >
-        {!mouseTriggers && <p className="note note--info">{t('settings.keyboardOnly')}</p>}
+        {!triggerAvailable && <p className="note note--warn">{t('settings.noTrigger')}</p>}
+        {triggerAvailable && !mouseTriggers && (
+          <p className="note note--info">{t('settings.keyboardOnly')}</p>
+        )}
         {mouseTriggers && (
           <fieldset className="choice-cards">
             <legend className="visually-hidden">{t('settings.trigger.legend')}</legend>

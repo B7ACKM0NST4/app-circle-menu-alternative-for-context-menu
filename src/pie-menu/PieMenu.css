@@ -277,7 +277,7 @@
   /* Symbol und Text haben eine eigene Deckkraft, unabhängig von der Fläche des Buttons. */
   opacity: var(--pie-content-opacity, 100%);
   transform: rotate(var(--mid)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--mid) * -1))
-    translate(-50%, -50%);
+    translate(calc(-50% + var(--label-shift, 0px)), -50%);
 }
 
 /* Text im Bogen am äußeren Rand des Außenrings; mit Umriss, damit er über jedem Hintergrund lesbar bleibt. */
@@ -353,7 +353,8 @@ span.pie-menu__icon {
   line-height: 1.15;
   overflow-wrap: break-word;
   text-align: center;
-  font-size: calc(11px * var(--label-scale, 1));
+  /* Lange Wörter werden etwas kleiner, wenn sie sonst über ihr Feld ragen (fitLabel). */
+  font-size: calc(11px * var(--label-scale, 1) * var(--label-fit, 1));
   font-weight: 700;
 }
 
@@ -424,7 +425,7 @@ span.pie-menu__icon {
 /* Nicht im Ring von „Neu“: Dort sitzen Symbol und Name immer genau in der Ringmitte. */
 .pie-menu[data-layout='inner'] .pie-menu__pie:not(.pie-menu__pie--actions) .pie-menu__content {
   transform: rotate(var(--mid)) translateY(calc((var(--radius) - 10px) * -1))
-    rotate(calc(var(--mid) * -1)) translate(-50%, -50%);
+    rotate(calc(var(--mid) * -1)) translate(calc(-50% + var(--label-shift, 0px)), -50%);
 }
 
 /* Anzeige der Stücke (Einstellung „Aussehen“). Ein Stück ohne Symbol zeigt immer seinen Text. */

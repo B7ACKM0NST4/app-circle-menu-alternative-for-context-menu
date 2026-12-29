@@ -6,9 +6,18 @@ use std::{env, sync::OnceLock};
 pub fn is_kde_wayland() -> bool {
     static ANSWER: OnceLock<bool> = OnceLock::new();
     *ANSWER.get_or_init(|| {
-        let value = |name: &str| env::var(name).unwrap_or_default();
-        is_kde(&value("XDG_CURRENT_DESKTOP")) && !value("WAYLAND_DISPLAY").is_empty()
+        is_wayland() && is_kde(&env::var("XDG_CURRENT_DESKTOP").unwrap_or_default())
     })
+}
+
+/// Gibt es hier einen Weg, den Kreis zu öffnen? Unter Wayland bisher nur mit KDE; GNOME lässt
+/// fremde Programme weder Maustasten noch Tastenkombinationen abfangen.
+pub fn has_trigger() -> bool {
+    !is_wayland() || is_kde_wayland()
+}
+
+fn is_wayland() -> bool {
+    env::var_os("WAYLAND_DISPLAY").is_some_and(|name| !name.is_empty())
 }
 
 fn is_kde(desktops: &str) -> bool {

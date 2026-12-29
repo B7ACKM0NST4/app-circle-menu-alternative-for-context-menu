@@ -131,6 +131,58 @@ export function fitFontSize(label: string, radius: number, sliceDeg: number): nu
   return Math.round(Math.min(Math.max(size, 7), 16));
 }
 
+// Maße der inneren Torte aus PieMenu.css: Abstand des Inhalts von der Mitte, Schrift und Umbruch.
+const LABEL_RADIUS = 86;
+const LABEL_FONT = 11;
+const LABEL_MAX_WIDTH = 84;
+// Der Text steht unter dem Symbol, seine Mitte liegt darum tiefer als die des Inhalts.
+const LABEL_DROP = 11.5;
+const LABEL_EDGE = 3;
+const LABEL_MAX_SHIFT = 16;
+const LABEL_SMALLEST = 0.8;
+
+/**
+ * Seitliche Verschiebung und Verkleinerung, mit der ein Text samt Symbol ganz in seinem Feld liegt.
+ * Nötig ist das für lange Wörter in schrägen Feldern: Dort ist das Feld auf Höhe der Schrift
+ * schmaler, und der Zuschnitt würde einen Buchstaben abschneiden.
+ */
+export function fitLabel(label: string, index: number, count: number) {
+  const unchanged = { shift: 0, scale: 1 };
+  // Halbe Kreise und größer sind breit genug.
+  if (count < 3) return unchanged;
+  const mid = (sliceMidDeg(index, count) * Math.PI) / 180;
+  const centerX = Math.sin(mid) * LABEL_RADIUS;
+  const centerY = -Math.cos(mid) * LABEL_RADIUS + LABEL_DROP;
+  const longest = Math.max(...label.split('\n').map((line) => line.length));
+  const width = Math.min(longest * LABEL_FONT * 0.6, LABEL_MAX_WIDTH);
+
+  const isInside = (x: number, y: number) => {
+    const turn = Math.atan2(x, -y) - mid;
+    const offset = Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn)));
+    const radius = Math.hypot(x, y);
+    const toEdge = Math.sin(Math.PI / count - offset) * radius;
+    return toEdge >= LABEL_EDGE && radius <= MAIN_PIE_SIZE / 2 - LABEL_EDGE;
+  };
+  const fits = (shift: number, scale: number) =>
+    [-1, 1].every((side) =>
+      [-1, 1].every((end) =>
+        isInside(
+          centerX + shift + (side * width * scale) / 2,
+          centerY + (end * LABEL_FONT * scale) / 2,
+        ),
+      ),
+    );
+
+  for (let percent = 100; percent >= LABEL_SMALLEST * 100; percent -= 2) {
+    for (let distance = 0; distance <= LABEL_MAX_SHIFT; distance += 1) {
+      for (const shift of [distance, -distance]) {
+        if (fits(shift, percent / 100)) return { shift, scale: percent / 100 };
+      }
+    }
+  }
+  return unchanged;
+}
+
 function clamp(value: number, lowest: number, highest: number): number {
   return Math.min(Math.max(value, lowest), Math.max(lowest, highest));
 }

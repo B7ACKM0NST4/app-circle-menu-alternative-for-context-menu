@@ -2,21 +2,42 @@
 
 [English version](README.md)
 
-Ein Kreis mit Feldern an der Maus statt des Kontextmenüs, für Windows 11, Ubuntu und CachyOS.
+Ein Kreis mit Feldern an der Maus statt des Kontextmenüs, für Windows 11, Ubuntu 24.04 (nur mit X11) und CachyOS.
 
 Das Circle Menu öffnet sich auf dem Desktop, im Dateimanager, in Texteditoren und in selbst ausgewählten Programmen. Überall sonst bleibt der Klick unverändert, und „Mehr …“ führt immer zum normalen Menü des Systems.
 
-**Stand:** Version 0.1.0, noch im Test. Fertige Downloads gibt es noch nicht.
+![Einstellungen des Circle Menus, Seite „Aussehen“, mit einer Vorschau des Kreises](docs/images/appearance-de.png)
 
-## Unterstützte Systeme
+**Stand:** Version 0.1.0, noch im Test. Was sich geändert hat, steht in den [Änderungen](CHANGELOG.de.md).
 
-| System | Dateimanager | So öffnet es sich |
-|---|---|---|
-| Windows 11 | Explorer | Maustaste oder Tastenkombination |
-| Ubuntu 24.04 und darauf aufbauende Systeme, mit X11 | Nautilus | Maustaste oder Tastenkombination |
-| CachyOS, KDE Plasma mit Wayland | Dolphin | Rechtsklick auf dem Desktop, sonst Tastenkombination |
+## Systeme und Stand
 
-Ubuntu mit Wayland, also auch Ubuntu 26.04, wird noch nicht unterstützt.
+| System | Dateimanager | So öffnet es sich | Stand |
+|---|---|---|---|
+| Windows 11 | Explorer | Maustaste oder Tastenkombination | im Test |
+| Ubuntu 24.04 und Zorin OS 18, **mit X11** | Nautilus | Maustaste oder Tastenkombination | im Test |
+| Ubuntu **mit Wayland**, auch Ubuntu 26.04 | – | – | geht noch nicht, geplant |
+| CachyOS, KDE Plasma mit Wayland | Dolphin | Rechtsklick auf dem Desktop, sonst Tastenkombination | im Test |
+
+**Ubuntu 24.04 startet normalerweise mit Wayland**, dort öffnet sich der Kreis noch nicht. Melde dich ab, wähle deinen Namen, klicke unten rechts auf das Zahnrad und nimm „Ubuntu auf Xorg“. Was gerade läuft, zeigt `echo $XDG_SESSION_TYPE`.
+
+## Download
+
+Fertige Dateien liegen auf der [Seite „Releases“](https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu/releases). Solange sie leer ist, gibt es nur den Quellcode.
+
+Dieses Repository ist die einzige offizielle Quelle. Zu jedem Release gehört eine Datei `SHA256SUMS.txt`. Damit prüfst du deinen Download:
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS.txt     # Linux
+```
+
+```powershell
+Get-FileHash .\Circle-Menu_Installer.exe              # Windows, mit der Datei vergleichen
+```
+
+Du kannst auch prüfen, dass GitHub eine Datei aus diesem Quellcode gebaut hat: `gh attestation verify <Datei> --repo B7ACKM0NST4/app-circle-menu-alternative-for-context-menu`
+
+Die Windows-Dateien sind nicht signiert. Windows zeigt darum vielleicht eine SmartScreen-Warnung.
 
 Die Oberfläche gibt es auf Deutsch und Englisch. Circle Menu läuft ohne Adminrechte und zeichnet keine Tastatureingaben auf.
 
@@ -31,6 +52,7 @@ Die Oberfläche gibt es auf Deutsch und Englisch. Circle Menu läuft ohne Adminr
 | `kwin-plugin/` | KWin-Erweiterung für den Rechtsklick auf dem KDE-Desktop (nur CachyOS) |
 | `packaging/deb/` | Baut die `.deb`-Datei für Ubuntu |
 | `packaging/arch/` | Baut das pacman-Paket für CachyOS |
+| `packaging/windows/` | Baut die Windows-Dateien unter Linux in einem Docker-Container |
 | `packaging/linux/` | Startskript und Menüeinträge, gemeinsam für Ubuntu und CachyOS |
 | `scripts/` | Hilfsskripte für die Entwicklung |
 | `docs/` | Plugin-Richtlinien |

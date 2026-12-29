@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { arcReach, circleReach, fitPieCenter, ringArc, sliceMidDeg } from './pie-geometry.ts';
+import {
+  arcReach,
+  circleReach,
+  fitLabel,
+  fitPieCenter,
+  ringArc,
+  sliceMidDeg,
+} from './pie-geometry.ts';
 
 const view = { x: 1200, y: 800 };
 
 describe('pie geometry', () => {
   it('puts the middle of each slice evenly around the circle', () => {
     expect([0, 1, 2, 3].map((index) => sliceMidDeg(index, 4))).toEqual([45, 135, 225, 315]);
+  });
+
+  it('leaves short labels alone and moves long ones into their slice', () => {
+    expect(fitLabel('Neu', 2, 7)).toEqual({ shift: 0, scale: 1 });
+    const { shift, scale } = fitLabel('Ausschneiden', 2, 7);
+    expect(shift).toBeGreaterThan(0);
+    expect(scale).toBeGreaterThanOrEqual(0.8);
   });
 
   it('keeps the pie fully inside the window', () => {

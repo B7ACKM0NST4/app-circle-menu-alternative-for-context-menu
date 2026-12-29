@@ -4,6 +4,7 @@ import {
   dividerGapDeg,
   MAIN_PIE_CORE,
   fitFontSize,
+  fitLabel,
   MAIN_PIE_SIZE,
   sliceMidDeg,
   sliceStyle,
@@ -93,6 +94,13 @@ export function SliceContent({ item }: { readonly item: PieMenuItem }) {
   );
 }
 
+/** Rückt lange Texte so, dass sie in ihrem Feld bleiben. */
+function labelStyle(item: PieMenuItem, index: number, count: number) {
+  if (item.hideLabel === true || !item.icon) return undefined;
+  const { shift, scale } = fitLabel(item.label, index, count);
+  return { '--label-shift': `${String(shift)}px`, '--label-fit': scale } as CSSProperties;
+}
+
 /** Die innere Torte: Stücke im Kreis, in der Mitte ein runder Knopf (Apps/Funktionen). */
 export function PieSlices({
   className,
@@ -124,7 +132,11 @@ export function PieSlices({
           // Ohne Symbol bliebe das Feld leer, darum bleibt der Text dann darin.
           const onArc = mode !== 'inside' && Boolean(item.icon) && item.hideLabel !== true;
           return (
-            <li key={item.id} role="none">
+            <li
+              key={item.id}
+              role="none"
+              style={onArc ? undefined : labelStyle(item, index, items.length)}
+            >
               <button
                 type="button"
                 role="menuitem"

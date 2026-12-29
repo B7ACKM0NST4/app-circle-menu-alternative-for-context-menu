@@ -2,21 +2,42 @@
 
 [Deutsche Fassung](README.de.md)
 
-A circle of slots at the mouse pointer instead of the context menu, for Windows 11, Ubuntu and CachyOS.
+A circle of slots at the mouse pointer instead of the context menu, for Windows 11, Ubuntu 24.04 (only with X11) and CachyOS.
 
 It opens on the desktop, in the file manager, in text editors and in programs you choose. Everywhere else your click stays unchanged, and "More …" always leads to the normal menu of your system.
 
-**Status:** version 0.1.0, still in testing. There are no finished downloads yet.
+![Settings of Circle Menu, page “Appearance”, with a preview of the circle](docs/images/appearance-en.png)
 
-## Supported systems
+**Status:** version 0.1.0, still in testing. What has changed is in the [changelog](CHANGELOG.md).
 
-| System | File manager | How it opens |
-|---|---|---|
-| Windows 11 | Explorer | mouse button or keyboard shortcut |
-| Ubuntu 24.04 and systems based on it, with X11 | Nautilus | mouse button or keyboard shortcut |
-| CachyOS, KDE Plasma with Wayland | Dolphin | right-click on the desktop, keyboard shortcut elsewhere |
+## Systems and status
 
-Ubuntu with Wayland, including Ubuntu 26.04, is not supported yet.
+| System | File manager | How it opens | Status |
+|---|---|---|---|
+| Windows 11 | Explorer | mouse button or keyboard shortcut | in testing |
+| Ubuntu 24.04 and Zorin OS 18, **with X11** | Nautilus | mouse button or keyboard shortcut | in testing |
+| Ubuntu **with Wayland**, including Ubuntu 26.04 | – | – | does not work yet, planned |
+| CachyOS, KDE Plasma with Wayland | Dolphin | right-click on the desktop, keyboard shortcut elsewhere | in testing |
+
+**Ubuntu 24.04 normally starts with Wayland**, where the circle does not open yet. Log out, select your name, click the gear icon at the bottom right and choose "Ubuntu on Xorg". `echo $XDG_SESSION_TYPE` shows what is running.
+
+## Download
+
+Finished files are on the [releases page](https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu/releases). As long as it is empty, there is only the source code.
+
+This repository is the only official source. Every release contains a file `SHA256SUMS.txt`. To check your download, compare the checksum:
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS.txt     # Linux
+```
+
+```powershell
+Get-FileHash .\Circle-Menu_Installer.exe              # Windows
+```
+
+You can also check that a file was built by GitHub from this source code: `gh attestation verify <file> --repo B7ACKM0NST4/app-circle-menu-alternative-for-context-menu`
+
+The Windows files are not signed. Windows may therefore show a SmartScreen warning.
 
 The interface is available in English and German. Circle Menu runs without administrator rights and does not record keyboard input.
 
@@ -31,6 +52,7 @@ The interface is available in English and German. Circle Menu runs without admin
 | `kwin-plugin/` | KWin extension for the right-click on the KDE desktop (CachyOS only) |
 | `packaging/deb/` | Builds the `.deb` file for Ubuntu |
 | `packaging/arch/` | Builds the pacman package for CachyOS |
+| `packaging/windows/` | Builds the Windows files on Linux in a Docker container |
 | `packaging/linux/` | Start script and menu entries, shared by Ubuntu and CachyOS |
 | `scripts/` | Helper scripts for development |
 | `docs/` | Plugin guidelines |

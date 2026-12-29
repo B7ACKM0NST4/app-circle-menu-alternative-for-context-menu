@@ -24,6 +24,7 @@ import { UiThemeSwitch } from './UiThemeSwitch.tsx';
 import { useUiTheme } from './use-ui-theme.ts';
 import { useActiveProfile } from './use-active-profile.ts';
 import { applyTheme } from './use-live-settings.ts';
+import { useTriggerAvailable } from './use-mouse-triggers.ts';
 import { usePlugins } from './use-plugins.ts';
 import './SettingsApp.css';
 import './SettingsWindow.css';
@@ -50,6 +51,7 @@ export function SettingsApp() {
   const [query, setQuery] = useState('');
   const plugins = usePlugins();
   const profile = useActiveProfile(settings);
+  const triggerAvailable = useTriggerAvailable();
   const { theme, sky } = useUiTheme(settings?.uiTheme, settings?.uiAnimation ?? true);
   useLanguage(settings?.language);
 
@@ -131,9 +133,11 @@ export function SettingsApp() {
           />
         }
         status={
-          profile === ''
-            ? t('settings.status.running')
-            : t('settings.status.profile', { name: profile })
+          !triggerAvailable
+            ? t('settings.status.noTrigger')
+            : profile === ''
+              ? t('settings.status.running')
+              : t('settings.status.profile', { name: profile })
         }
         query={query}
         onSearch={setQuery}

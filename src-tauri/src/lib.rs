@@ -113,8 +113,6 @@ fn list_known_programs() -> Vec<String> {
     programs::known_programs()
 }
 
-/// Kann das Programm Maustasten als Auslöser abfangen? Unter KDE mit Wayland geht nur eine
-/// Tastenkombination.
 /// Öffnet unter KDE ein Rechtsklick auf den Desktop den Kreis?
 #[tauri::command]
 fn desktop_right_click_available() -> bool {
@@ -124,10 +122,21 @@ fn desktop_right_click_available() -> bool {
     false
 }
 
+/// Kann das Programm Maustasten als Auslöser abfangen? Unter KDE mit Wayland geht nur eine
+/// Tastenkombination.
 #[tauri::command]
 fn mouse_triggers_available() -> bool {
     #[cfg(target_os = "linux")]
-    return !session::is_kde_wayland();
+    return session::has_trigger() && !session::is_kde_wayland();
+    #[cfg(not(target_os = "linux"))]
+    true
+}
+
+/// Gibt es hier überhaupt einen Auslöser? Sonst sagen die Einstellungen das, statt „läuft“ zu zeigen.
+#[tauri::command]
+fn trigger_available() -> bool {
+    #[cfg(target_os = "linux")]
+    return session::has_trigger();
     #[cfg(not(target_os = "linux"))]
     true
 }
@@ -232,6 +241,7 @@ pub fn run() {
             installed_apps::list_installed_apps,
             quit_app,
             mouse_triggers_available,
+            trigger_available,
             desktop_right_click_available,
             plugins::list_plugins,
             plugins::inspect_plugin,

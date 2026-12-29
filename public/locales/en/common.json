@@ -113,6 +113,7 @@
       "altQ": "Short, left hand only.",
       "winSpace": "Two keys right next to each other."
     },
+    "noTrigger": "You are logged in with Wayland. On GNOME, the $t(appName) cannot be opened there with the mouse or a key combination yet. On Ubuntu 24.04 and Zorin OS 18, log out and choose a session with “Xorg” via the gear icon when logging in. Ubuntu 26.04 no longer has such a session and is not supported yet.",
     "keyboardOnly": "On KDE with Wayland, a right-click on the desktop or a key combination opens the Circle Menu. Programs may not intercept mouse buttons in other windows, so right-click in Dolphin and other programs still shows the normal menu. The circle opens in the Dolphin file manager and in the programs you select. Other programs can no longer use the combination themselves.",
     "desktopRightClick": {
       "option": "Right-click on the desktop",
@@ -542,7 +543,8 @@
     "off": "Off",
     "status": {
       "profile": "Profile “{{name}}” · running",
-      "running": "running"
+      "running": "running",
+      "noTrigger": "Right-click does not work here yet"
     },
     "search": {
       "placeholder": "Find a setting",
