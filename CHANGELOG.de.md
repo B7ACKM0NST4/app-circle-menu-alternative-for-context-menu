@@ -4,7 +4,7 @@
 
 Alle wichtigen Änderungen für Nutzer des Circle Menus, die neueste Version zuerst. Es gibt ein Changelog für alle Systeme; betrifft eine Änderung nur eines davon, steht sein Name davor.
 
-## 0.1.0 – Unveröffentlicht
+## 0.1.0 – 29.12.2026
 
 Erste öffentliche Version, noch im Test.
 
@@ -16,4 +16,4 @@ Erste öffentliche Version, noch im Test.
 - Verfügbar auf Deutsch und Englisch
 - **Windows 11:** Installer und portable Fassung
 - **Ubuntu 24.04 und Zorin OS 18:** nur in einer Sitzung mit X11. Unter Wayland, also auch unter Ubuntu 26.04, öffnet sich der Kreis noch nicht; die Einstellungen weisen darauf hin.
-- **CachyOS (KDE Plasma mit Wayland):** Rechtsklick auf dem Desktop, Tastenkombination in Dolphin und in ausgewählten Programmen
+- **CachyOS (KDE Plasma mit Wayland):** noch keine fertige Datei, nur der Quellcode. Rechtsklick auf dem Desktop, Tastenkombination in Dolphin und in ausgewählten Programmen

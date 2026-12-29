@@ -23,7 +23,22 @@ Das Circle Menu öffnet sich auf dem Desktop, im Dateimanager, in Texteditoren u
 
 ## Download
 
-Fertige Dateien liegen auf der [Seite „Releases“](https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu/releases). Solange sie leer ist, gibt es nur den Quellcode.
+Fertige Dateien liegen auf der [Seite „Releases“](https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu/releases):
+
+| Datei | Für |
+|---|---|
+| `Circle-Menu_Zorin-Ubuntu.deb` | Zorin OS 18 und Ubuntu 24.04, mit X11 |
+| `Circle-Menu_Installer.exe` | Windows 11, installiert für den aktuellen Benutzer |
+| `Circle-Menu_Portable.zip` | Windows 11, läuft ohne Installation |
+| `Plugin_….zip` | Plugins nach Wunsch, in den Einstellungen hinzufügen, nicht entpacken |
+
+Unter Zorin OS und Ubuntu im Ordner des Downloads installieren:
+
+```bash
+sudo apt install ./Circle-Menu_Zorin-Ubuntu.deb
+```
+
+Für CachyOS gibt es noch keine fertige Datei, du kannst sie aber [selbst bauen](#aus-dem-quellcode-bauen).
 
 Dieses Repository ist die einzige offizielle Quelle. Zu jedem Release gehört eine Datei `SHA256SUMS.txt`. Damit prüfst du deinen Download:
 

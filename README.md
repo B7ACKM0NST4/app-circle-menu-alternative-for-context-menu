@@ -23,7 +23,22 @@ It opens on the desktop, in the file manager, in text editors and in programs yo
 
 ## Download
 
-Finished files are on the [releases page](https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu/releases). As long as it is empty, there is only the source code.
+Finished files are on the [releases page](https://github.com/B7ACKM0NST4/app-circle-menu-alternative-for-context-menu/releases):
+
+| File | For |
+|---|---|
+| `Circle-Menu_Zorin-Ubuntu.deb` | Zorin OS 18 and Ubuntu 24.04, with X11 |
+| `Circle-Menu_Installer.exe` | Windows 11, installs for the current user |
+| `Circle-Menu_Portable.zip` | Windows 11, runs without installing |
+| `Plugin_….zip` | optional plugins, add them in the settings without unpacking |
+
+Install on Zorin OS and Ubuntu, in the folder of the download:
+
+```bash
+sudo apt install ./Circle-Menu_Zorin-Ubuntu.deb
+```
+
+There is no finished file for CachyOS yet, but you can [build it yourself](#building-from-source).
 
 This repository is the only official source. Every release contains a file `SHA256SUMS.txt`. To check your download, compare the checksum:
 
